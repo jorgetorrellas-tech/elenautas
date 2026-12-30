@@ -1,0 +1,34 @@
+name: Publicar ELEnautas en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Construir la version sin servidor
+        run: |
+          node scripts/construir.js
+          sed -i -E -e '/node-extras\.js/d' -e 's|<script>window\.ELEPATHS=1</script>||' -e 's#(href|src)="/(app|fonts|img)/#\1="\2/#g' public/index.html
+          sed -i -E "s#([\"'])/img/#\1img/#g" public/app/*.js
+          rm -rf public/js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: despliegue
+        uses: actions/deploy-pages@v5
