@@ -1,0 +1,1160 @@
+{
+ "aviso": "Orden de carga de los scripts de la web. Comparten el ámbito global: cada archivo puede usar lo que definen los anteriores.",
+ "scripts": [
+  {
+   "archivo": "core/utilidades-dom.js",
+   "descripcion": "Atajos para el DOM ($, $$), enlaces de búsqueda y escape de HTML",
+   "kb": 0
+  },
+  {
+   "archivo": "data/lecturas/niveles.js",
+   "descripcion": "Niveles del MCER con sus colores y descripciones",
+   "kb": 1
+  },
+  {
+   "archivo": "data/lecturas/autores.js",
+   "descripcion": "Autores, emblemas y vídeos de las lecturas",
+   "kb": 20
+  },
+  {
+   "archivo": "data/lecturas/lecturas.js",
+   "descripcion": "Lecturas literarias de A2 a C1",
+   "kb": 61
+  },
+  {
+   "archivo": "data/gramatica/imagenes-clave.js",
+   "descripcion": "Imágenes clave de la gramática con sus pruebas",
+   "kb": 5
+  },
+  {
+   "archivo": "data/gramatica/gramatica-cognitiva.js",
+   "descripcion": "Gramática cognitiva: los temas de A1 a C2",
+   "kb": 27
+  },
+  {
+   "archivo": "data/contrastiva/lenguas.js",
+   "descripcion": "Gramática contrastiva: lenguas y temas",
+   "kb": 49
+  },
+  {
+   "archivo": "data/contrastiva/contrastes-por-lengua.js",
+   "descripcion": "Contrastes de cada tema para las ocho lenguas principales",
+   "kb": 59
+  },
+  {
+   "archivo": "data/contrastiva/lenguas-ampliadas.js",
+   "descripcion": "Veintitrés lenguas más para la gramática contrastiva",
+   "kb": 49
+  },
+  {
+   "archivo": "data/contrastiva/lenguas-y-pronunciacion.js",
+   "descripcion": "Veintidós lenguas más y los trucos de pronunciación",
+   "kb": 40
+  },
+  {
+   "archivo": "data/gramatica/gramatica-ampliada.js",
+   "descripcion": "Gramática ampliada: explicaciones, usos y temas nuevos",
+   "kb": 75
+  },
+  {
+   "archivo": "data/gamificacion/retos-misiones-y-rangos.js",
+   "descripcion": "Pares mínimos, misiones, ruta, bingo lector, rangos y medallas",
+   "kb": 26
+  },
+  {
+   "archivo": "data/lecturas/retratos-y-lecturas-nuevas.js",
+   "descripcion": "Retratos ilustrados de los autores y lecturas añadidas",
+   "kb": 98
+  },
+  {
+   "archivo": "sections/literatura/teatro-siglo-de-oro.js",
+   "descripcion": "Teatro del Siglo de Oro",
+   "kb": 5
+  },
+  {
+   "archivo": "sections/literatura/refranero.js",
+   "descripcion": "Refranero literario (B2-C2)",
+   "kb": 8
+  },
+  {
+   "archivo": "core/estado-y-puntos.js",
+   "descripcion": "Estado de la persona usuaria, guardado en el navegador, puntos y rachas",
+   "kb": 2
+  },
+  {
+   "archivo": "core/utilidades-texto.js",
+   "descripcion": "Utilidades de texto, azar con semilla y vídeos",
+   "kb": 2
+  },
+  {
+   "archivo": "components/ejercicios.js",
+   "descripcion": "Ejercicios autocorregibles (elegir, ordenar, escribir)",
+   "kb": 7
+  },
+  {
+   "archivo": "services/voz-navegador.js",
+   "descripcion": "Voces del navegador: detección y calidad",
+   "kb": 1
+  },
+  {
+   "archivo": "services/voz-servidor.js",
+   "descripcion": "Voz neuronal del servidor (Piper)",
+   "kb": 1
+  },
+  {
+   "archivo": "components/reproductor-audio.js",
+   "descripcion": "Reproductor único de audio con pausa, atrás y adelante",
+   "kb": 9
+  },
+  {
+   "archivo": "sections/lecturas/lecturas.js",
+   "descripcion": "Lecturas: unidades, estantería, itinerarios, autores y medios",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/pasaporte/pasaporte-y-misiones.js",
+   "descripcion": "Portada diaria, misiones, bingo, mural, pasaporte e insignias",
+   "kb": 12
+  },
+  {
+   "archivo": "sections/gramatica/gramatica-cognitiva.js",
+   "descripcion": "Gramática cognitiva: tarjetas y vista",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/gramatica/gramatica-contrastiva.js",
+   "descripcion": "Gramática contrastiva: tarjetas y vista",
+   "kb": 5
+  },
+  {
+   "archivo": "sections/pronunciacion/pronunciacion.js",
+   "descripcion": "Pronunciación y juego de pares mínimos",
+   "kb": 2
+  },
+  {
+   "archivo": "data/auxiliares/fichas-juegos-y-presentaciones.js",
+   "descripcion": "Auxiliares: fichas, juegos y presentaciones culturales",
+   "kb": 42
+  },
+  {
+   "archivo": "data/efe/areas.js",
+   "descripcion": "Español con fines específicos: áreas y pasos",
+   "kb": 16
+  },
+  {
+   "archivo": "data/cine/peliculas.js",
+   "descripcion": "Cine en español: películas",
+   "kb": 49
+  },
+  {
+   "archivo": "components/logo.js",
+   "descripcion": "Logotipo de ELEnautas en SVG",
+   "kb": 1
+  },
+  {
+   "archivo": "components/marca.js",
+   "descripcion": "Marca: redes sociales, aviso de copyright y marca de agua de los materiales",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/auxiliares/auxiliares.js",
+   "descripcion": "Auxiliares de conversación: pestañas, fichas, gamificación y presentaciones; zona de impresión",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/efe/efe.js",
+   "descripcion": "Vista de Español con fines específicos",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/cine/cine.js",
+   "descripcion": "Cine en español: fichas y vista",
+   "kb": 5
+  },
+  {
+   "archivo": "data/gramatica/metaforas-visuales.js",
+   "descripcion": "Metáforas visuales (dibujos) de la gramática cognitiva",
+   "kb": 45
+  },
+  {
+   "archivo": "data/paises/mapa.js",
+   "descripcion": "Mapa de los países hispanohablantes",
+   "kb": 157
+  },
+  {
+   "archivo": "data/paises/paises.js",
+   "descripcion": "Países hispanohablantes",
+   "kb": 29
+  },
+  {
+   "archivo": "data/lectores/cursos.js",
+   "descripcion": "Profesores lectores: cuatro cursos de 30 horas",
+   "kb": 30
+  },
+  {
+   "archivo": "data/lectores/perfiles-de-grupo.js",
+   "descripcion": "Profesores lectores: perfiles de grupo por país",
+   "kb": 29
+  },
+  {
+   "archivo": "data/materiales/actividades.js",
+   "descripcion": "Materiales para el aula: 50 actividades por nivel",
+   "kb": 34
+  },
+  {
+   "archivo": "sections/paises/paises.js",
+   "descripcion": "Países: mapa y fichas",
+   "kb": 5
+  },
+  {
+   "archivo": "sections/lectores/cursos.js",
+   "descripcion": "Profesores lectores: sesiones, programa e impresión",
+   "kb": 4
+  },
+  {
+   "archivo": "sections/materiales/materiales.js",
+   "descripcion": "Materiales para el aula: vista e impresión",
+   "kb": 4
+  },
+  {
+   "archivo": "sections/comunidad/sugerencias.js",
+   "descripcion": "Sugerencias",
+   "kb": 2
+  },
+  {
+   "archivo": "data/lectores/perfiles-ampliados.js",
+   "descripcion": "Profesores lectores: veintiocho perfiles más",
+   "kb": 23
+  },
+  {
+   "archivo": "data/lengua/lengua-por-dentro.js",
+   "descripcion": "La lengua por dentro: historia, léxico, prosodia y fonética",
+   "kb": 18
+  },
+  {
+   "archivo": "data/literatura/teatro-siglo-xx.js",
+   "descripcion": "Teatro español del siglo XX y de Hispanoamérica",
+   "kb": 10
+  },
+  {
+   "archivo": "data/literatura/guinea-ecuatorial.js",
+   "descripcion": "Literatura de Guinea Ecuatorial",
+   "kb": 5
+  },
+  {
+   "archivo": "data/musica/folcloricas.js",
+   "descripcion": "Folclóricas: la copla y la prensa del corazón",
+   "kb": 10
+  },
+  {
+   "archivo": "data/literatura/escritores-actuales.js",
+   "descripcion": "Escritores españoles actuales y Mario Vargas Llosa",
+   "kb": 9
+  },
+  {
+   "archivo": "data/musica/canciones-y-cantantes.js",
+   "descripcion": "Música: canciones y cantantes",
+   "kb": 32
+  },
+  {
+   "archivo": "data/variedades/variedades.js",
+   "descripcion": "Variedades del español: diferencias léxicas y falsos amigos",
+   "kb": 10
+  },
+  {
+   "archivo": "components/listas-de-ejercicios.js",
+   "descripcion": "Listas de ejercicios y enlaces a vídeos",
+   "kb": 0
+  },
+  {
+   "archivo": "sections/lengua/lengua-por-dentro.js",
+   "descripcion": "La lengua por dentro: programaciones y vistas",
+   "kb": 77
+  },
+  {
+   "archivo": "sections/literatura/teatro-guinea-folcloricas-actuales.js",
+   "descripcion": "Vistas de teatro, Guinea Ecuatorial, folclóricas y escritores actuales",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/musica/canciones.js",
+   "descripcion": "Música: canciones y cantantes",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/variedades/variedades.js",
+   "descripcion": "Variedades del español: vistas",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/materiales/fichas-de-materiales.js",
+   "descripcion": "Fichas de materiales: explicación, dibujo, pasos y ejercicios",
+   "kb": 60
+  },
+  {
+   "archivo": "sections/auxiliares/por-paises.js",
+   "descripcion": "Auxiliares de conversación por países",
+   "kb": 23
+  },
+  {
+   "archivo": "core/navegacion-universos.js",
+   "descripcion": "Navegación por universos y azulejos de la portada",
+   "kb": 9
+  },
+  {
+   "archivo": "sections/portada/literatura-y-profes.js",
+   "descripcion": "Portadas de Literatura y de Profes",
+   "kb": 5
+  },
+  {
+   "archivo": "data/tareas/tareas-con-ficha.js",
+   "descripcion": "Tareas con ficha (MCER y PCIC)",
+   "kb": 60
+  },
+  {
+   "archivo": "data/niveles/niveles-mcer-pcic.js",
+   "descripcion": "Niveles: síntesis del MCER y del PCIC",
+   "kb": 9
+  },
+  {
+   "archivo": "components/generador-preguntas.js",
+   "descripcion": "Utilidades para generar preguntas",
+   "kb": 1
+  },
+  {
+   "archivo": "sections/tareas/tareas.js",
+   "descripcion": "Tareas con ficha: vistas e impresión",
+   "kb": 6
+  },
+  {
+   "archivo": "sections/musica/fichas-canciones-cantantes.js",
+   "descripcion": "Fichas de canciones y cantantes",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/cine/cine-por-niveles.js",
+   "descripcion": "Cine por niveles",
+   "kb": 4
+  },
+  {
+   "archivo": "sections/niveles/practica-a1-c2.js",
+   "descripcion": "Práctica de A1 a C2 en cada apartado y vista de niveles",
+   "kb": 14
+  },
+  {
+   "archivo": "sections/niveles/todo-por-nivel.js",
+   "descripcion": "Todo el material de cada nivel (A1-C2): índice por tipos con buscador en la vista de niveles",
+   "kb": 20
+  },
+  {
+   "archivo": "data/examenes/dele.js",
+   "descripcion": "DELE: estructura oficial y simulacros originales",
+   "kb": 62
+  },
+  {
+   "archivo": "sections/examenes/dele.js",
+   "descripcion": "DELE: dibujos, cronómetro y vistas",
+   "kb": 17
+  },
+  {
+   "archivo": "sections/alfabetizacion/alfabetizacion.js",
+   "descripcion": "Alfabetización de personas adultas",
+   "kb": 26
+  },
+  {
+   "archivo": "data/autoaprendizaje/bancos.js",
+   "descripcion": "Autoaprendizaje: bancos propios",
+   "kb": 62
+  },
+  {
+   "archivo": "sections/autoaprendizaje/autoaprendizaje.js",
+   "descripcion": "Autoaprendizaje: 100 actividades por nivel",
+   "kb": 17
+  },
+  {
+   "archivo": "components/buscador.js",
+   "descripcion": "Buscador global",
+   "kb": 15
+  },
+  {
+   "archivo": "core/eventos-v11.js",
+   "descripcion": "Eventos del DELE, el autoaprendizaje, la alfabetización y el buscador",
+   "kb": 6
+  },
+  {
+   "archivo": "core/idiomas-interfaz.js",
+   "descripcion": "Interfaz en 13 lenguas y traducción de explicaciones",
+   "kb": 19
+  },
+  {
+   "archivo": "sections/examenes/ccse.js",
+   "descripcion": "CCSE: banco original, simulacro y sesiones",
+   "kb": 21
+  },
+  {
+   "archivo": "sections/examenes/siele.js",
+   "descripcion": "SIELE: estructura, curso guiado y práctica",
+   "kb": 14
+  },
+  {
+   "archivo": "sections/lectores/distancia-linguistica.js",
+   "descripcion": "Distancia lingüística y cursos de lectores adaptados",
+   "kb": 6
+  },
+  {
+   "archivo": "core/selector-lengua-pais.js",
+   "descripcion": "Selector global de lengua y país",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/gramatica/tareas-contrastivas.js",
+   "descripcion": "Tareas contrastivas por nivel",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/accesibilidad/braille-y-audio.js",
+   "descripcion": "Accesibilidad: braille, modo audio y actividades de solo audio",
+   "kb": 6
+  },
+  {
+   "archivo": "sections/accesibilidad/lengua-de-signos.js",
+   "descripcion": "ELE y lengua de signos",
+   "kb": 5
+  },
+  {
+   "archivo": "data/arte/museos.js",
+   "descripcion": "Historia del Arte: los 28 museos",
+   "kb": 18
+  },
+  {
+   "archivo": "data/arte/obras.js",
+   "descripcion": "Historia del Arte: obras de cada museo",
+   "kb": 71
+  },
+  {
+   "archivo": "sections/arte/museos.js",
+   "descripcion": "Historia del Arte: galería, mapa, tareas y vista",
+   "kb": 18
+  },
+  {
+   "archivo": "sections/paises/lugares-turisticos.js",
+   "descripcion": "Países: lugares turísticos dibujados",
+   "kb": 28
+  },
+  {
+   "archivo": "sections/lenguas/lenguas-del-mundo-hispanico.js",
+   "descripcion": "Lenguas del mundo hispánico: catálogo y cursos",
+   "kb": 23
+  },
+  {
+   "archivo": "core/eventos-v12.js",
+   "descripcion": "Eventos de las secciones de la versión 12",
+   "kb": 5
+  },
+  {
+   "archivo": "sections/infantil/ele-infantil.js",
+   "descripcion": "ELE escolar e infantil",
+   "kb": 11
+  },
+  {
+   "archivo": "data/aicle/unidades.js",
+   "descripcion": "AICLE-CLIL: marcos de lengua y unidades",
+   "kb": 95
+  },
+  {
+   "archivo": "sections/aicle/aicle.js",
+   "descripcion": "AICLE-CLIL: vistas e impresión",
+   "kb": 7
+  },
+  {
+   "archivo": "data/podcast/episodios.js",
+   "descripcion": "Pódcast «Café con eñe»: episodios",
+   "kb": 105
+  },
+  {
+   "archivo": "sections/podcast/podcast.js",
+   "descripcion": "Pódcast: reproductor con dos voces y grabadora",
+   "kb": 13
+  },
+  {
+   "archivo": "data/dictados/dictados.js",
+   "descripcion": "Dictados: textos",
+   "kb": 48
+  },
+  {
+   "archivo": "sections/dictados/dictados.js",
+   "descripcion": "Dictados: corrección palabra por palabra",
+   "kb": 9
+  },
+  {
+   "archivo": "components/cuestionarios.js",
+   "descripcion": "Cuestionarios gamificados",
+   "kb": 13
+  },
+  {
+   "archivo": "core/navegacion.js",
+   "descripcion": "Navegación: migas, mapa de secciones, botones flotantes y portada",
+   "kb": 8
+  },
+  {
+   "archivo": "sections/arte/galeria.js",
+   "descripcion": "Galería ELEnautas de obras de dominio público",
+   "kb": 35
+  },
+  {
+   "archivo": "sections/actividades/actividades-y-clase-expres.js",
+   "descripcion": "Actividades por destreza y «Clase exprés»",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/gramatica/fichas-de-gramatica.js",
+   "descripcion": "Fichas de gramática ilustradas",
+   "kb": 42
+  },
+  {
+   "archivo": "sections/academico/espanol-academico.js",
+   "descripcion": "Español con fines académicos",
+   "kb": 31
+  },
+  {
+   "archivo": "sections/prueba-de-nivel/prueba-de-nivel.js",
+   "descripcion": "Prueba de nivel automática",
+   "kb": 21
+  },
+  {
+   "archivo": "data/puentes/puentes.js",
+   "descripcion": "Puentes culturales",
+   "kb": 138
+  },
+  {
+   "archivo": "sections/puentes/puentes.js",
+   "descripcion": "Puentes culturales: vistas",
+   "kb": 3
+  },
+  {
+   "archivo": "core/menu-y-contacto.js",
+   "descripcion": "Menú superior, contacto y despacho de acciones",
+   "kb": 9
+  },
+  {
+   "archivo": "components/motor-de-ritmo.js",
+   "descripcion": "Motor de ritmo con Web Audio",
+   "kb": 4
+  },
+  {
+   "archivo": "data/musica/flamenco.js",
+   "descripcion": "Flamenco: historia, palos, compases, coplas y tareas",
+   "kb": 21
+  },
+  {
+   "archivo": "sections/musica/flamenco.js",
+   "descripcion": "Flamenco: juegos y vista",
+   "kb": 12
+  },
+  {
+   "archivo": "sections/musica/ritmos-de-america.js",
+   "descripcion": "Ritmos de América",
+   "kb": 51
+  },
+  {
+   "archivo": "core/navegacion-musica.js",
+   "descripcion": "Navegación de los apartados de Música",
+   "kb": 1
+  },
+  {
+   "archivo": "data/gramatica/banco-de-ejercicios.js",
+   "descripcion": "Banco de ejercicios de gramática A1-C2",
+   "kb": 34
+  },
+  {
+   "archivo": "components/treinta-ejercicios.js",
+   "descripcion": "Treinta ejercicios con explicación en cada apartado",
+   "kb": 42
+  },
+  {
+   "archivo": "sections/asistente/asistente-ene.js",
+   "descripcion": "Eñe, el asistente de ELEnautas",
+   "kb": 25
+  },
+  {
+   "archivo": "sections/comunidad/tablon.js",
+   "descripcion": "Tablón de profesores y alumnos",
+   "kb": 14
+  },
+  {
+   "archivo": "sections/comunidad/ofertas-de-trabajo.js",
+   "descripcion": "Ofertas de trabajo",
+   "kb": 20
+  },
+  {
+   "archivo": "core/navegacion-comunidad.js",
+   "descripcion": "Navegación de Comunidad",
+   "kb": 2
+  },
+  {
+   "archivo": "core/direcciones.js",
+   "descripcion": "Direcciones propias de cada página, títulos y resúmenes para buscadores",
+   "kb": 20
+  },
+  {
+   "archivo": "data/clases-tematicas/a1-a2.js",
+   "descripcion": "Clases temáticas A1-A2",
+   "kb": 49
+  },
+  {
+   "archivo": "data/clases-tematicas/b1-b2.js",
+   "descripcion": "Clases temáticas B1-B2",
+   "kb": 59
+  },
+  {
+   "archivo": "data/clases-tematicas/c1-c2.js",
+   "descripcion": "Clases temáticas C1-C2",
+   "kb": 28
+  },
+  {
+   "archivo": "data/efe/situaciones-profesionales.js",
+   "descripcion": "EFE: ocho situaciones profesionales por área",
+   "kb": 76
+  },
+  {
+   "archivo": "components/juegos.js",
+   "descripcion": "Juegos reutilizables: memoria, rosco, reto por equipos, escape room, bingo",
+   "kb": 17
+  },
+  {
+   "archivo": "components/infografias.js",
+   "descripcion": "Infografías: dibujo, descarga en PNG y SVG",
+   "kb": 9
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-a1.js",
+   "descripcion": "Clases temáticas nuevas A1",
+   "kb": 82
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-a2.js",
+   "descripcion": "Clases temáticas nuevas A2",
+   "kb": 84
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-b1.js",
+   "descripcion": "Clases temáticas nuevas B1",
+   "kb": 87
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-b2.js",
+   "descripcion": "Clases temáticas nuevas B2",
+   "kb": 93
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-c1.js",
+   "descripcion": "Clases temáticas nuevas C1",
+   "kb": 104
+  },
+  {
+   "archivo": "data/clases-tematicas/nuevas-c2.js",
+   "descripcion": "Clases temáticas nuevas C2",
+   "kb": 118
+  },
+  {
+   "archivo": "sections/clases-tematicas/clases-tematicas.js",
+   "descripcion": "Clases temáticas: catálogo y página de cada clase",
+   "kb": 15
+  },
+  {
+   "archivo": "sections/juegos/juegos.js",
+   "descripcion": "Juegos: catálogo y juego libre",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/infografias/galeria-de-infografias.js",
+   "descripcion": "Galería de infografías",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/efe/banco-de-actividades.js",
+   "descripcion": "EFE: banco de 30 actividades por área",
+   "kb": 12
+  },
+  {
+   "archivo": "core/menu-principal.js",
+   "descripcion": "Menú principal en ocho grupos",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/comunidad/ofertas-en-portada.js",
+   "descripcion": "Ofertas de trabajo en la portada",
+   "kb": 1
+  },
+  {
+   "archivo": "core/enganches-v17.js",
+   "descripcion": "Enganches de la versión 17",
+   "kb": 1
+  },
+  {
+   "archivo": "services/cuentas.js",
+   "descripcion": "Cuentas: conexión con el servidor y puntos",
+   "kb": 2
+  },
+  {
+   "archivo": "sections/cuenta/mi-cuenta.js",
+   "descripcion": "Mi cuenta: profesorado y alumnado",
+   "kb": 26
+  },
+  {
+   "archivo": "components/programaciones-con-juegos.js",
+   "descripcion": "Programaciones con juegos: ruleta, ahorcado, reto, línea del tiempo, juego de rol",
+   "kb": 16
+  },
+  {
+   "archivo": "sections/misiones/misiones.js",
+   "descripcion": "Misiones fuera del aula",
+   "kb": 16
+  },
+  {
+   "archivo": "sections/filipinas-y-estados-unidos/filipinas-y-estados-unidos.js",
+   "descripcion": "Filipinas y Estados Unidos hispano",
+   "kb": 36
+  },
+  {
+   "archivo": "sections/lengua-de-herencia/lengua-de-herencia.js",
+   "descripcion": "Español como lengua de herencia",
+   "kb": 19
+  },
+  {
+   "archivo": "sections/lenguas-en-contacto/lenguas-en-contacto.js",
+   "descripcion": "Lenguas y hablas en contacto",
+   "kb": 15
+  },
+  {
+   "archivo": "sections/efe/terminologia-y-generos.js",
+   "descripcion": "EFE: terminología, fraseología y géneros",
+   "kb": 26
+  },
+  {
+   "archivo": "components/personajes.js",
+   "descripcion": "Personajes de ELEnautas (dibujos originales)",
+   "kb": 12
+  },
+  {
+   "archivo": "components/infografias-con-personajes.js",
+   "descripcion": "Infografías con personajes",
+   "kb": 7
+  },
+  {
+   "archivo": "core/enganches-v18.js",
+   "descripcion": "Enganches de la versión 18",
+   "kb": 1
+  },
+  {
+   "archivo": "sections/portada/cinco-puertas.js",
+   "descripcion": "Las cinco puertas de la portada",
+   "kb": 13
+  },
+  {
+   "archivo": "services/aula-virtual.js",
+   "descripcion": "Aula virtual: conexión con el servidor",
+   "kb": 3
+  },
+  {
+   "archivo": "sections/aula-virtual/aula-virtual.js",
+   "descripcion": "Aula virtual: chat, equipos, salas y pizarra",
+   "kb": 18
+  },
+  {
+   "archivo": "sections/aula-virtual/videollamada.js",
+   "descripcion": "Aula virtual: videollamada (WebRTC)",
+   "kb": 5
+  },
+  {
+   "archivo": "sections/aula-virtual/biblioteca-y-avisos.js",
+   "descripcion": "Aula virtual: biblioteca, avisos y acciones",
+   "kb": 10
+  },
+  {
+   "archivo": "sections/aula-virtual/tablero-y-tareas.js",
+   "descripcion": "Aula virtual: tareas de la propia web, tablero de entregas, tablero de trabajos con fotos y galería pública",
+   "kb": 23
+  },
+  {
+   "archivo": "components/infografias-actividad.js",
+   "descripcion": "Infografías: actividad con personajes y versión para el profesor",
+   "kb": 13
+  },
+  {
+   "archivo": "components/personajes-nuevos.js",
+   "descripcion": "Ocho personajes nuevos",
+   "kb": 15
+  },
+  {
+   "archivo": "components/elenco-en-secciones.js",
+   "descripcion": "Los personajes presentan cada sección",
+   "kb": 20
+  },
+  {
+   "archivo": "components/compartir.js",
+   "descripcion": "Compartir en redes y por correo",
+   "kb": 5
+  },
+  {
+   "archivo": "data/clases-online/a1-a2.js",
+   "descripcion": "Clases online gamificadas A1-A2",
+   "kb": 32
+  },
+  {
+   "archivo": "data/clases-online/b1-b2.js",
+   "descripcion": "Clases online gamificadas B1-B2",
+   "kb": 35
+  },
+  {
+   "archivo": "data/clases-online/c1-c2.js",
+   "descripcion": "Clases online gamificadas C1-C2",
+   "kb": 35
+  },
+  {
+   "archivo": "data/clases-online/conversacion-a1-b1.js",
+   "descripcion": "Clases de conversación A1-B1",
+   "kb": 35
+  },
+  {
+   "archivo": "data/clases-online/conversacion-b2-c2.js",
+   "descripcion": "Clases de conversación B2-C2",
+   "kb": 37
+  },
+  {
+   "archivo": "sections/clases-online/clases-online.js",
+   "descripcion": "Clases online: página de cada clase",
+   "kb": 14
+  },
+  {
+   "archivo": "components/modo-presentacion.js",
+   "descripcion": "Modo presentación a pantalla completa",
+   "kb": 4
+  },
+  {
+   "archivo": "components/powerpoint.js",
+   "descripcion": "PowerPoint (.pptx) generado en el navegador",
+   "kb": 17
+  },
+  {
+   "archivo": "components/ppt-explicaciones.js",
+   "descripcion": "Explicaciones del tema en las presentaciones y los PowerPoint",
+   "kb": 120
+  },
+  {
+   "archivo": "data/gramatica-funcional/funciones.js",
+   "descripcion": "Gramática funcional: funciones y exponentes",
+   "kb": 38
+  },
+  {
+   "archivo": "data/lenguas-en-contacto/variedades-nuevas.js",
+   "descripcion": "Lenguas en contacto: variedades nuevas y actividades",
+   "kb": 18
+  },
+  {
+   "archivo": "sections/formacion/formacion.js",
+   "descripcion": "Formación, congresos, publicaciones y revistas",
+   "kb": 15
+  },
+  {
+   "archivo": "sections/gramatica-funcional/gramatica-funcional.js",
+   "descripcion": "Gramática funcional: vista",
+   "kb": 7
+  },
+  {
+   "archivo": "data/gramatica-inductiva/indice.js",
+   "descripcion": "Gramática inductiva: índice y formato de las lecciones",
+   "kb": 1
+  },
+  {
+   "archivo": "data/gramatica-inductiva/a1-a2.js",
+   "descripcion": "Gramática inductiva: lecciones de A1 y A2",
+   "kb": 60
+  },
+  {
+   "archivo": "data/gramatica-inductiva/b1-b2.js",
+   "descripcion": "Gramática inductiva: lecciones de B1 y B2",
+   "kb": 60
+  },
+  {
+   "archivo": "data/gramatica-inductiva/c1-c2.js",
+   "descripcion": "Gramática inductiva: lecciones de C1 y C2",
+   "kb": 60
+  },
+  {
+   "archivo": "sections/gramatica-inductiva/gramatica-inductiva.js",
+   "descripcion": "Gramática inductiva: lecciones, ejercicios de clasificar, regla y repetición, y contrarreloj",
+   "kb": 22
+  },
+  {
+   "archivo": "data/comics/comics.js",
+   "descripcion": "Cómics en español: 42 obras y 5 temas culturales con resumen, lengua, actividades y 10 ejercicios cada uno",
+   "kb": 136
+  },
+  {
+   "archivo": "sections/comics/comics.js",
+   "descripcion": "Cómics en español: índice con filtros, fichas de obra y de tema, portadas SVG originales, Taller de viñetas e impresión",
+   "kb": 61
+  },
+  {
+   "archivo": "data/videos/indice.js",
+   "descripcion": "Vídeos: lista VID34 donde cada archivo de guiones añade los suyos con VID.push (VID es el objeto de las lecturas)",
+   "kb": 0
+  },
+  {
+   "archivo": "data/videos/guiones-a1.js",
+   "descripcion": "Vídeos: guiones de A1 (largo 16:9 y corto 9:16, textos para publicar, miniatura y cuestionario)",
+   "kb": 267
+  },
+  {
+   "archivo": "data/videos/guiones-a2.js",
+   "descripcion": "Vídeos: guiones de A2",
+   "kb": 358
+  },
+  {
+   "archivo": "data/videos/guiones-b1.js",
+   "descripcion": "Vídeos: guiones de B1",
+   "kb": 237
+  },
+  {
+   "archivo": "sections/videos/videos.js",
+   "descripcion": "Vídeos: índice con miniaturas, reproductor en canvas 16:9 y 9:16 con las voces de los personajes, exportación, cuestionario y kit para publicar",
+   "kb": 62
+  },
+  {
+   "archivo": "sections/lenguas-en-contacto/actividades-de-cristian.js",
+   "descripcion": "Lenguas en contacto: actividades con Marcelo y Eduardo",
+   "kb": 4
+  },
+  {
+   "archivo": "sections/aicle/quince-ejercicios.js",
+   "descripcion": "AICLE: quince ejercicios por unidad",
+   "kb": 8
+  },
+  {
+   "archivo": "components/tareas-en-grupo.js",
+   "descripcion": "Tareas en grupo en todos los apartados",
+   "kb": 6
+  },
+  {
+   "archivo": "sections/clases-tematicas/mas-divertidas.js",
+   "descripcion": "Clases temáticas: canciones, vídeos y juegos de fiesta",
+   "kb": 9
+  },
+  {
+   "archivo": "components/infografias-v20.js",
+   "descripcion": "Infografías de contrastiva y lenguas en contacto",
+   "kb": 5
+  },
+  {
+   "archivo": "core/enganches-v20.js",
+   "descripcion": "Enganches de la versión 20",
+   "kb": 1
+  },
+  {
+   "archivo": "data/arte/dibujos-espana.js",
+   "descripcion": "Obras dibujadas: museos de España",
+   "kb": 24
+  },
+  {
+   "archivo": "data/arte/dibujos-mexico-centroamerica-caribe.js",
+   "descripcion": "Obras dibujadas: México, Centroamérica y el Caribe",
+   "kb": 20
+  },
+  {
+   "archivo": "data/arte/dibujos-sudamerica.js",
+   "descripcion": "Obras dibujadas: Sudamérica",
+   "kb": 15
+  },
+  {
+   "archivo": "data/arte/ilustraciones-genericas.js",
+   "descripcion": "Ilustraciones genéricas de salas y artes populares",
+   "kb": 6
+  },
+  {
+   "archivo": "components/crucigramas.js",
+   "descripcion": "Crucigramas",
+   "kb": 14
+  },
+  {
+   "archivo": "components/contrarreloj.js",
+   "descripcion": "Contrarreloj en los bloques de ejercicios",
+   "kb": 3
+  },
+  {
+   "archivo": "components/rachas-y-sonidos.js",
+   "descripcion": "Rachas de juego, sonidos e insignias nuevas",
+   "kb": 2
+  },
+  {
+   "archivo": "components/juegos-interactivos.js",
+   "descripcion": "Juegos interactivos: ahorcado, ruleta, bingo y adivina qué",
+   "kb": 17
+  },
+  {
+   "archivo": "data/juegos/personajes-celebres.js",
+   "descripcion": "Adivina quién: personajes célebres y preguntas",
+   "kb": 5
+  },
+  {
+   "archivo": "components/adivina-quien.js",
+   "descripcion": "Adivina quién y constructores de los juegos",
+   "kb": 7
+  },
+  {
+   "archivo": "sections/auxiliares/juegos-e-infografias.js",
+   "descripcion": "Auxiliares: juegos interactivos e infografías",
+   "kb": 12
+  },
+  {
+   "archivo": "services/voz-natural-y-dialogos.js",
+   "descripcion": "Voz más natural y diálogos a dos voces",
+   "kb": 5
+  },
+  {
+   "archivo": "services/voces-personajes.js",
+   "descripcion": "Voces de los personajes",
+   "kb": 12
+  },
+  {
+   "archivo": "components/personajes-v35.js",
+   "descripcion": "Personajes invitados (v35): Thainá, Angela, Gabriga, Vinicius, Judith, Sara, Susana, Jeff y Ulises",
+   "kb": 17
+  },
+  {
+   "archivo": "data/accesibilidad/unidades-especiales.js",
+   "descripcion": "Curso en audio: unidades especiales",
+   "kb": 27
+  },
+  {
+   "archivo": "sections/accesibilidad/curso-en-audio.js",
+   "descripcion": "Apartado para personas ciegas: curso en audio, juegos de oído, braille y arte",
+   "kb": 33
+  },
+  {
+   "archivo": "data/lectores/paises-nuevos.js",
+   "descripcion": "Profesores lectores: veintitrés países más",
+   "kb": 17
+  },
+  {
+   "archivo": "sections/lectores/materiales-conectados.js",
+   "descripcion": "Profesores lectores: materiales conectados y mapa del curso",
+   "kb": 9
+  },
+  {
+   "archivo": "sections/arte/obras-dibujadas.js",
+   "descripcion": "Historia del Arte: obras dibujadas y crucigramas de museos y clases online",
+   "kb": 4
+  },
+  {
+   "archivo": "services/registro-de-ejercicios.js",
+   "descripcion": "Registro de ejercicios: guarda en la cuenta cada respuesta",
+   "kb": 6
+  },
+  {
+   "archivo": "sections/asistente/charla-con-ene.js",
+   "descripcion": "Eñe, chat de ayuda: saluda al entrar y responde en cualquier página",
+   "kb": 14
+  },
+  {
+   "archivo": "services/avisos-de-mensajes.js",
+   "descripcion": "Avisos de mensajes: icono con los mensajes sin leer, sonido y chat rápido",
+   "kb": 11
+  },
+  {
+   "archivo": "core/enganches-v21.js",
+   "descripcion": "Enganches de la versión 21",
+   "kb": 0
+  },
+  {
+   "archivo": "data/auxiliares/clases-indice.js",
+   "descripcion": "Auxiliares: clases de una hora, índice, esquema y utilidades",
+   "kb": 3
+  },
+  {
+   "archivo": "data/auxiliares/clases-a1.js",
+   "descripcion": "Auxiliares: clases de una hora de A1",
+   "kb": 8
+  },
+  {
+   "archivo": "data/auxiliares/clases-a2.js",
+   "descripcion": "Auxiliares: clases de una hora de A2",
+   "kb": 0
+  },
+  {
+   "archivo": "data/auxiliares/clases-b1.js",
+   "descripcion": "Auxiliares: clases de una hora de B1",
+   "kb": 0
+  },
+  {
+   "archivo": "data/auxiliares/clases-b2.js",
+   "descripcion": "Auxiliares: clases de una hora de B2",
+   "kb": 0
+  },
+  {
+   "archivo": "data/auxiliares/clases-c1.js",
+   "descripcion": "Auxiliares: clases de una hora de C1",
+   "kb": 0
+  },
+  {
+   "archivo": "data/auxiliares/clases-c2.js",
+   "descripcion": "Auxiliares: clases de una hora de C2",
+   "kb": 0
+  },
+  {
+   "archivo": "sections/auxiliares/clases-de-una-hora.js",
+   "descripcion": "Auxiliares: clases de una hora (lista, ficha minuto a minuto, vídeo, arrastrar, canción, cultura e impresión)",
+   "kb": 30
+  },
+  {
+   "archivo": "sections/nosotros/nosotros.js",
+   "descripcion": "Sobre nosotros: quién hace ELEnautas, por qué nació, el proyecto y sus personajes",
+   "kb": 9
+  },
+  {
+   "archivo": "sections/conversar/guiones-sin-ia.js",
+   "descripcion": "Conversa con los personajes: guiones de práctica sin IA (seis temas por personaje, árbol de cuatro turnos)",
+   "kb": 58
+  },
+  {
+   "archivo": "sections/conversar/conversa-con-los-personajes.js",
+   "descripcion": "Conversa con los personajes: chat por voz o por escrito con cada personaje en su nivel, correcciones y resumen (POST /api/conversar)",
+   "kb": 33
+  },
+  {
+   "archivo": "sections/errores/errores-datos.js",
+   "descripcion": "Los errores de Gabriga: 240 frases con un error, de A1 a C2, con la explicación de Vinicius",
+   "kb": 71
+  },
+  {
+   "archivo": "sections/errores/errores-de-gabriga.js",
+   "descripcion": "Los errores de Gabriga: encuentra el error, corrígelo y lee la explicación (puntos, racha, contrarreloj e insignias)",
+   "kb": 21
+  },
+  {
+   "archivo": "components/gamificacion.js",
+   "descripcion": "Gamificación de las actividades (gm41): rosco, ahorcado, memoria, rayuela y juego de rol con cualquier lista de palabras y preguntas; montaje automático por adaptadores",
+   "kb": 40
+  },
+  {
+   "archivo": "components/gamificacion-adaptadores.js",
+   "descripcion": "Gamificación (gm41): adaptadores de clases temáticas, online y de conversación, gramática cognitiva, inductiva, funcional y contrastiva, tareas, fichas, materiales y clases de auxiliares",
+   "kb": 10
+  },
+  {
+   "archivo": "components/gamificacion-secciones.js",
+   "descripcion": "Gamificación (gm41): adaptadores del resto de secciones (lecturas, cine, canciones, cómics, pódcast, dictados, AICLE, herencia, lenguas en contacto, arte, flamenco, ritmos, DELE como práctica, vídeos, infantil…)",
+   "kb": 26
+  },
+  {
+   "archivo": "core/enrutador.js",
+   "descripcion": "Vistas, títulos y enrutador",
+   "kb": 22
+  },
+  {
+   "archivo": "core/arranque.js",
+   "descripcion": "Arranque de la página",
+   "kb": 1
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+/* ELEnautas · Los errores de Gabriga (v35): portada, niveles, juego de encontrar y corregir el error, contrarreloj y ficha */
+.pn35{--pn35t:var(--ink);--pn35s:var(--soft);--pn35l:var(--line);--c:#ef6c00;color:var(--pn35t);min-width:0}
+.pn35 h1{margin-bottom:.3em}
+.pn35lead{font-size:1.12rem;max-width:68ch;margin:0 0 14px}
+.pn35miga{margin:0 0 6px;font-size:.95rem}
+.pn35duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 14px;margin:8px 0 16px}
+.pn35duo .ch20say{margin:4px 0}
+.pn35como ol{margin:.3em 0 .6em;padding-left:1.3em}.pn35como li{margin:.2em 0}
+.pn35h2{margin:22px 0 10px}.pn35h2 small{font-family:var(--txt);font-weight:400}
+.pn35lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pn35lvc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pn35lvc:hover,.pn35lvc:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 25%,transparent)}
+.pn35lvn{align-self:flex-start;font:800 1.5rem/1 var(--disp);color:#fff;background:var(--c);border-radius:10px;padding:6px 10px}
+:root[data-hc="1"] .pn35lvn{background:#000}
+.pn35bar{display:block;height:10px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,var(--panel));overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.pn35bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.pn35ins{font-size:.9rem;font-weight:700}.pn35ins.off{font-weight:400;color:var(--soft)}
+.pn35prof{margin-top:6px}.pn35tipos{display:flex;flex-wrap:wrap;gap:6px}
+/* página de nivel */
+.pn35stats{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:6px 0 8px;font-size:.98rem}
+.pn35stats span{white-space:nowrap}
+#pn35st .pn35bar{margin-bottom:10px}
+.pn35modo{margin:6px 0 12px}
+.pn35game{border:2px solid color-mix(in srgb,var(--c) 40%,var(--line));scroll-margin-top:150px}
+.pn35top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center}
+.pn35num{margin:0;font-weight:700;color:var(--soft)}.pn35ya{color:var(--ok)}
+.pn35cr{margin:0;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.pn35ctx{margin:8px 0 2px;font-style:italic;color:var(--soft)}
+.pn35bub p{line-height:2.05}
+.pn35w{font:inherit;font-weight:600;color:inherit;background:transparent;border:0;border-bottom:2px dashed color-mix(in srgb,var(--c) 55%,transparent);border-radius:6px;padding:1px 3px;margin:0;cursor:pointer;min-height:32px;touch-action:manipulation}
+button.pn35w:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+button.pn35w:focus-visible{outline:3px solid var(--sb1);outline-offset:1px}
+span.pn35w{border-bottom-color:transparent;cursor:default;font-weight:500}
+.pn35w.no{text-decoration:line-through;text-decoration-color:var(--soft);opacity:.65;animation:pn35no .3s}
+.pn35w.pista{background:color-mix(in srgb,#ffd200 45%,transparent);border-bottom-style:solid}
+.pn35w.mal{background:color-mix(in srgb,var(--bad) 16%,transparent);border-bottom:3px solid var(--bad);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+@keyframes pn35no{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.pn35pide{margin:10px 0 6px}
+.pn35ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:6px 0 10px}
+.pn35op{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation}
+.pn35op:hover{background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.pn35op kbd{flex:none;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,var(--panel));font:700 .85rem var(--txt)}
+.pn35op.no{opacity:.55;text-decoration:line-through;border-style:dashed;cursor:not-allowed}
+.pn35esc{display:flex;flex-direction:column;gap:4px;margin:4px 0 2px}
+.pn35esc label{font-size:.95rem;color:var(--soft)}
+.pn35escr{display:flex;flex-wrap:wrap;gap:8px}
+.pn35escr input{flex:1 1 200px;min-width:0;min-height:44px;padding:.45em .7em;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.pn35res{margin:10px 0 4px;font-size:1.1rem}
+.pn35res mark{background:color-mix(in srgb,var(--ok) 22%,transparent);color:inherit;border-bottom:3px solid var(--ok);padding:0 3px;border-radius:4px;font-weight:700}
+.pn35tipo{margin-left:4px;vertical-align:middle}
+.pn35gan{margin:2px 0 6px;font-weight:800;color:var(--ok)}.pn35gan.off{font-weight:400;color:var(--soft)}
+.pn35acc{margin-top:8px}
+.pn35nav{justify-content:space-between}
+.pn35lista{margin-top:14px}.pn35lista summary{cursor:pointer}
+.pn35lista ol{padding-left:1.4em}.pn35lista li{margin:.7em 0}.pn35lista li p{margin:.15em 0}
+.pn35otros{justify-content:space-between}
+.pn35 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root[data-hc="1"] .pn35w.mal,:root[data-hc="1"] .pn35res mark{background:#fff;border-color:#000}
+@media (max-width:520px){.pn35lead{font-size:1.02rem}.pn35bub p{line-height:1.95}.pn35game .ch20say{gap:8px;padding:10px}.pn35game .ch20say>svg{width:46px;height:56px}.pn35op{min-height:46px}.pn35nav .btn,.pn35otros .btn{flex:1 1 auto}}
+/* en pantallas muy estrechas, los botones flotantes de la web pasan por encima del borde derecho: el texto de las opciones no llega hasta ahí */
+@media (max-width:400px){.pn35op{padding-right:44px}}
+@media (prefers-reduced-motion:reduce){.pn35w.no{animation:none}.pn35lvc{transition:none}}
+/* ficha para imprimir */
+.pn35paper ol li{margin:.5em 0;break-inside:avoid}

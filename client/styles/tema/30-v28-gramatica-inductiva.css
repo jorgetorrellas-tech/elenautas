@@ -1,0 +1,59 @@
+/* ELEnautas · v28 · Gramática inductiva: lecciones, clasificar arrastrando, formular la regla, repetir en voz alta y contrarreloj */
+.gi28steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;padding:0;counter-reset:gis}
+.gi28steps li{counter-increment:gis;background:var(--card,#fff);border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:2px;position:relative}
+.gi28steps li::before{content:counter(gis);position:absolute;top:8px;right:12px;font-weight:800;color:#b9b4cf}
+.gi28steps span{font-size:.85rem;color:var(--soft,#5d5a72)}
+.gi28grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
+.gi28c{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--card,#fff);border-top:6px solid var(--c);box-shadow:0 2px 10px rgba(0,0,0,.06);text-decoration:none;color:inherit}
+.gi28c:hover{transform:translateY(-2px)}.gi28c small{color:var(--soft,#5d5a72);line-height:1.35}.gi28c .lvb{align-self:flex-start}
+.gi28c.done{background:linear-gradient(0deg,rgba(15,138,76,.07),rgba(15,138,76,.07)),var(--card,#fff)}
+.gi28pg{display:inline-block;width:100%;max-width:260px;height:8px;border-radius:99px;background:var(--line,#ece9f5);overflow:hidden;vertical-align:middle}
+.gi28pg i{display:block;height:100%;background:var(--c,#0f8a4c);border-radius:99px;transition:width .3s}
+.gi28prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.gi28prog .gi28pg{max-width:220px}
+.gi28s h2{display:flex;align-items:center;gap:8px}
+.gi28n{display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--c);color:#fff;font-size:.85em;flex:none}
+.gi28obs{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.gi28obs li{padding:8px 12px;border-radius:12px;background:var(--panel,#f7f5fc);font-size:1.05rem;line-height:1.5}
+.gi28m{background:#ffe9a8;color:#151a33;border-radius:6px;padding:0 .2em;font-weight:700;box-shadow:inset 0 -2px 0 #e0b100}
+.gi28exp>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.gi28exp[open]>summary{margin-bottom:6px}
+.gi28exp p{max-width:80ch}
+.gi28lk a{font-weight:700}
+.gi28x .x30g{margin-top:8px}
+/* formular la regla */
+.gi28rg{line-height:2.4;font-size:1.05rem}
+.gi28sel{font:inherit;font-weight:700;padding:.15em .4em;border-radius:8px;border:2px solid var(--line,#b9b4cf);background:var(--card,#fff);color:var(--ink,#151a33);margin:0 .2em;max-width:100%}
+.gi28sel.wrong{border-color:#c62828;background:#fdecec;color:#151a33}
+/* clasificar arrastrando */
+.gi28cl{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.gi28bxs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gi28z{border:2px dashed #b9b4cf;border-radius:14px;padding:6px;min-height:84px;background:var(--panel,#faf9fd);transition:background .15s,border-color .15s}
+.gi28z.over{border-color:var(--c,#1f3fae);background:var(--y,#eef1ff)}
+.gi28pool{border-style:solid;background:var(--card,#fff)}
+.gi28zh{display:block;width:100%;font:inherit;font-weight:800;text-align:left;background:none;border:0;padding:4px 6px;cursor:pointer;color:var(--ink,#34385a)}
+.gi28zh:hover{text-decoration:underline}
+.gi28zi{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;padding:2px}
+.gi28chip{font:inherit;font-size:.95rem;padding:.35em .7em;border-radius:999px;border:2px solid var(--line,#d6d2e6);background:var(--card,#fff);color:var(--ink,#151a33);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.gi28chip[aria-pressed="true"]{border-color:var(--c,#1f3fae);background:#eef1ff;color:#151a33;box-shadow:0 0 0 2px rgba(31,63,174,.2)}
+.gi28chip.drag{cursor:grabbing;position:relative;z-index:50;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.2);background:var(--card,#fff)}
+.gi28chip.wrong{border-color:#c62828;background:#fdecec;color:#151a33}
+.gi28chip.right{border-color:#0f8a4c;background:#e8f6ee;color:#151a33}
+/* repetir */
+.gi28rpb{flex-wrap:wrap;gap:6px}
+.gi28aud audio{width:100%;max-width:360px;margin-top:6px}
+/* contrarreloj */
+.gi28gm{background:linear-gradient(135deg,var(--card,#fff),var(--panel,#f4f1ff))}
+.gi28game{min-height:120px}
+.gi28hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:1.05rem;margin-bottom:6px}
+.gi28bar{height:8px;border-radius:99px;background:var(--line,#ece9f5);overflow:hidden;margin-bottom:10px}
+.gi28bar i{display:block;height:100%;background:linear-gradient(90deg,#d0021b,#f5a623,#0f8a4c);transition:width .25s linear}
+.gi28q{font-size:1.1rem}
+.gi28big{font-size:1.6rem;margin:4px 0}
+.gi28rec{font-size:1.05rem}
+@media (max-width:560px){
+ .gi28obs li{font-size:1rem}
+ .gi28chip{font-size:.86rem;padding:.3em .6em;text-align:left;line-height:1.3}
+ .gi28bxs{position:sticky;bottom:6px;z-index:3;max-height:42vh;overflow:auto;padding:6px;margin:0 -6px;border-radius:16px;background:var(--card,#fff);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+ .gi28bxs .gi28z{min-height:64px}.gi28zh{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.gi28c:hover{transform:none}.gi28bar i,.gi28pg i{transition:none}}

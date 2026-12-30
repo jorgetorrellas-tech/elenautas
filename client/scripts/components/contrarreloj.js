@@ -1,0 +1,17 @@
+/* ELEnautas · Contrarreloj en los bloques de ejercicios */
+/* ---------- Contrarreloj en cada bloque de 30 ejercicios ---------- */
+let CR21=null;
+const cr21Btn='<div class="row cr21row"><button type="button" class="btn" data-act="cr21">⏱️ Contrarreloj de 60 segundos</button><span class="mini">Responde todas las que puedas. Cada acierto suma y las rachas multiplican.</span></div><div class="cr21" hidden></div>';
+const cr21Start=b=>{const d=b.closest('.x30');if(!d)return;const k=d.dataset.k,L=x30List(k),lv=d.dataset.l||'Todos';let P=L.map((e,i)=>[e,i]).filter(([e])=>e.o&&typeof e.c==='number'&&(lv==='Todos'||e.lv===lv));if(P.length<4)P=L.map((e,i)=>[e,i]).filter(([e])=>e.o&&typeof e.c==='number');
+ if(P.length<3){toast('Aquí no hay suficientes preguntas de opción para una contrarreloj.');return}clearInterval((CR21||{}).iv);
+ CR21={k,d,P:xMix(P,xRng(Date.now()%99991)),i:0,ok:0,st:0,max:0,t:60,iv:null};const box=$('.cr21',d);box.hidden=false;cr21Draw();CR21.iv=setInterval(()=>{if(!CR21)return;CR21.t--;const c=$('.cr21t',CR21.d);if(c)c.textContent=CR21.t+' s';if(CR21.t<=0)cr21End()},1000)};
+const cr21Draw=()=>{const C=CR21;if(!C)return;const box=$('.cr21',C.d);const [e]=C.P[C.i%C.P.length];
+ box.innerHTML='<div class="cr21h"><span class="cr21t" aria-live="off">'+C.t+' s</span><span>Aciertos: <b>'+C.ok+'</b></span><span>Racha: <b>'+C.st+'</b>'+(C.st>=3?' 🔥 ×2':'')+'</span><button type="button" class="btn ghost" data-act="cr21x">Terminar</button></div><p class="x30q">'+(e.q||e.ins||'').replace(/_{3,}/g,'<span class="x30gap">_____</span>')+'</p><div class="x30o">'+e.o.map((o,j)=>'<button type="button" class="x30opt" data-act="cr21o" data-o="'+j+'"><b>'+(j+1)+'</b> '+esc(o)+'</button>').join('')+'</div><p class="cr21fb" aria-live="polite"></p>';
+ const f=$('.x30opt',box);if(f)f.focus({preventScroll:true})};
+const cr21Ans=j=>{const C=CR21;if(!C)return;const [e,n]=C.P[C.i%C.P.length],box=$('.cr21',C.d),fb=$('.cr21fb',box);x30Reg(C.k,n,e,rgTx(e.o[j]),j===e.c);
+ if(j===e.c){C.st++;C.max=Math.max(C.max,C.st);C.ok+=C.st>=3?2:1;fb.className='cr21fb good';fb.textContent=C.st>=3?'¡Racha! +2':'¡Bien!'}else{C.st=0;fb.className='cr21fb bad';fb.textContent='Era: '+e.o[e.c]}
+ C.i++;setTimeout(()=>{if(CR21===C&&C.t>0)cr21Draw()},j===e.c?350:1100)};
+const cr21End=()=>{const C=CR21;if(!C)return;clearInterval(C.iv);CR21=null;S.cr21=S.cr21||{};const best=S.cr21[C.k]||0,rec=C.ok>best;if(rec)S.cr21[C.k]=C.ok;const p=Math.min(20,C.ok);if(p)addPts(p,'Contrarreloj: +'+p+' puntos');else save();jg21Combo(C.ok>=8?1:0);
+ $('.cr21',C.d).innerHTML='<div class="cr21end"><p class="h4">⏱️ ¡Tiempo!</p><p>Aciertos: <b>'+C.ok+'</b> · mejor racha: <b>'+C.max+'</b>'+(rec?' · 🏆 ¡Nuevo récord!':' · tu récord: '+best)+'</p><div class="row"><button type="button" class="btn" data-act="cr21">Otra vez</button><button type="button" class="btn ghost" data-act="cr21c">Cerrar</button></div></div>'};
+document.addEventListener('keydown',ev=>{if(!CR21)return;const t=ev.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;const n=+ev.key;if(n>=1&&n<=6){const [e]=CR21.P[CR21.i%CR21.P.length];if(n<=e.o.length){ev.preventDefault();cr21Ans(n-1)}}});
+const cr21act=(a,b)=>{if(a==='cr21'){cr21Start(b);return true}if(a==='cr21o'){cr21Ans(+b.dataset.o);return true}if(a==='cr21x'){cr21End();return true}if(a==='cr21c'){const d=b.closest('.x30');if(d){const c=$('.cr21',d);c.hidden=true;c.innerHTML=''}return true}return false};

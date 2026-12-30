@@ -1,0 +1,12 @@
+{
+ "_ayuda": "Fuentes RSS o Atom gratuitas que el servidor lee cada 48 horas para localizar ofertas. Cada fuente: nombre, url (https), formato (\"todoele\" para el canal de ELE Internacional; \"rss\" para cualquier otro), y de forma opcional tipo (uni, col, aca, inv, bec, ong), pais y filtro (expresión regular; por defecto se buscan palabras como spanish, español, hispan, ELE o lector). Las ofertas nunca enlazan con los portales de «intermediarios»: el servidor abre cada oferta, busca el enlace a su publicación original (la web de quien contrata o su portal de empleo) y guarda ese enlace; si no lo encuentra, la oferta se descarta.",
+ "intermediarios": ["todoele.net", "eleinternacional.com"],
+ "fuentes": [
+  {
+   "nombre": "Canal de ofertas de ELE (solo para localizarlas)",
+   "url": "https://eleinternacional.com/jobs_api/?format=rss",
+   "formato": "todoele",
+   "filtro": "."
+  }
+ ]
+}

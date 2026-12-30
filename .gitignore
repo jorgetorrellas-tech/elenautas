@@ -1,0 +1,7 @@
+node_modules/
+datos/
+.env
+*.log
+.DS_Store
+# generada por «npm run build» a partir de client/
+public/

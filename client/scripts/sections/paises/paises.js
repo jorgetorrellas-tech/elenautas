@@ -1,0 +1,26 @@
+/* ELEnautas · Países: mapa y fichas */
+/* ===== Países: mapa interactivo y fichas de cada país ===== */
+const PAIFI={hist:'📜',folk:'🎭',mus:'🎵',gas:'🍲',arq:'🏛️',lit:'📖',cine:'🎬',pin:'🎨',dial:'🗣️'};
+const mpill=(x,y,t,sm)=>'<g aria-hidden="true"><rect x="'+x+'" y="'+(y-(sm?13:19))+'" width="'+Math.round(t.length*(sm?7.6:10.6)+18)+'" height="'+(sm?18:26)+'" rx="9" fill="#fff" stroke="#2a2340" stroke-width="1.5"/><text class="mlab'+(sm?' sm':'')+'" x="'+(x+9)+'" y="'+y+'">'+t+'</text></g>';
+const mapSVG=()=>{const M=MAPA,sel=S.pai||'';const mp=k=>'<path class="mc'+(k===sel?' on':'')+'" d="'+(k==='es'?M.es:k==='gq'?M.gq:M.cs[k])+'" data-pai="'+k+'" tabindex="0" role="button" aria-label="'+PAIM[k].n+'" aria-pressed="'+(k===sel?'true':'false')+'" style="--pc:'+PAIM[k].c+'"><title>'+PAIM[k].n+'</title></path>';
+ let s='<svg viewBox="0 0 1000 760" class="hmap" role="group" aria-label="Mapa de los países hispanohablantes. Toca un país para conocerlo."><rect width="1000" height="760" rx="26" fill="#c4f1fb"/><g class="mctx" aria-hidden="true">'+M.ctx+'</g>'+Object.keys(M.cs).map(mp).join('');
+ s+='<rect x="660" y="20" width="332" height="298" rx="16" fill="#c4f1fb" stroke="#2a2340" stroke-width="2"/><g class="mctx" aria-hidden="true">'+M.esctx+'</g><rect x="668" y="260" width="136" height="54" rx="8" fill="#c4f1fb" stroke="#2a2340" stroke-width="1.5" stroke-dasharray="4 3"/>'+mp('es')+''+mpill(668,46,'España')+mpill(674,278,'Canarias',1);
+ s+='<rect x="660" y="336" width="332" height="224" rx="16" fill="#c4f1fb" stroke="#2a2340" stroke-width="2"/><g class="mctx" aria-hidden="true">'+M.gqctx+'</g>'+mp('gq')+''+mpill(668,362,'Guinea Ecuatorial')+mpill(772,396,'Bioko',1)+mpill(800,552,'Río Muni',1);
+ s+=['sv','gt','hn','ni','cr','pa','do','pr','cu','uy'].map(k=>{const p=M.lab[k];return '<circle class="mpin'+(k===sel?' on':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="7" data-pai="'+k+'" style="--pc:'+PAIM[k].c+'" aria-hidden="true"/>'}).join('');
+ s+='<g aria-hidden="true"><rect x="660" y="584" width="332" height="150" rx="16" fill="#fff" stroke="#2a2340" stroke-width="2"/><text class="mlab" x="680" y="616">Veinte países y Puerto Rico</text><text class="mlab sm" x="680" y="644">Toca un país en el mapa</text><text class="mlab sm" x="680" y="666">o elige uno en la lista.</text><circle cx="690" cy="696" r="9" fill="#e4002b"/><text class="mlab sm" x="708" y="701">país seleccionado</text></g>';
+ return s+'</svg>'};
+const AUPAI={garcilaso:'es',anon:'es',cervantes:'es',calderon:'es',sorjuana:'mx',becquer:'es',marti:'cu',dario:'ni',machado:'es',jrj:'es',storni:'ar',vallejo:'pe',pinar:'es',teresa:'es',zayas:'es',anacaro:'es',lope:'es',tirso:'es',avellaneda:'cu',rosalia:'es',pardobazan:'es',zamudio:'bo',urena:'do',matto:'pe',agustini:'uy',mistral:'cl',ibarbourou:'uy',lorca:'es',neruda:'cl',cortazar:'ar',gabo:'co'};
+const paiCard=p=>{const units=U.filter(u=>AUPAI[u.au]===p.id);
+ const films=FILMS.filter(f=>f.pais.includes(p.n)),pres=PRES.filter(x=>x[1].includes(p.n)||(p.id==='gq'&&x[0]==='p18'));
+ return '<article class="pai" style="--pc:'+p.c+'" id="pai-'+p.id+'"><header class="paih"><p class="paireg">'+p.reg+'</p><h2>'+p.n+'</h2><dl class="paidl"><div><dt>Capital</dt><dd>'+p.cap+'</dd></div><div><dt>Gentilicio</dt><dd>'+p.gen+'</dd></div><div><dt>Moneda</dt><dd>'+p.mon+'</dd></div><div><dt>Otras lenguas</dt><dd>'+p.len+'</dd></div></dl></header>'
+  +'<div class="paigrid">'+PAIF.map(f=>'<section class="paif"><h3><span aria-hidden="true">'+PAIFI[f[0]]+'</span> '+f[1]+'</h3><p>'+p[f[0]]+'</p></section>').join('')+'</div>'
+  +'<h3 class="h3" style="margin:22px 0 10px">Vocabulario de '+p.n+'</h3><div class="elex">'+p.voc.map(v=>'<article style="--c:'+p.c+'"><b>'+v[0]+'</b><span>'+v[1]+'</span><button type="button" class="sayb" data-act="sayw" data-w="'+esc(v[0])+'" aria-label="Escuchar: '+esc(v[0])+'">▶</button></article>').join('')+'</div>'
+  +((units.length||films.length||pres.length)?'<div class="card pailinks"><h3>En ELEnautas</h3><p>'+units.map(u=>'<a href="#u-'+u.id+'">Lectura: '+u.obra+'</a>').concat(films.map(f=>'<a href="#f-'+f.id+'">Película: '+f.t+'</a>'),pres.map(x=>'<a href="#pr-'+x[0]+'">Presentación: '+x[1]+'</a>')).join('')+'</p></div>':'')+'</article>'};
+const renderPaises=()=>{const sel=S.pai||'';
+ $('#pmap').innerHTML=mapSVG();
+ $('#plist').innerHTML=PAI.map(p=>'<button type="button" data-act="pai" data-p="'+p.id+'" style="--pc:'+p.c+'" aria-pressed="'+(p.id===sel?'true':'false')+'">'+p.n+((S.pv||{})[p.id]?' <span class="pvis" aria-label="visitado">✓</span>':'')+'</button>').join('');
+ const n=Object.keys(S.pv||{}).length;$('#pprog').textContent='Has explorado '+n+' de '+PAI.length+' países.';
+ $('#pout').innerHTML=sel&&PAIM[sel]?paiCard(PAIM[sel]):'<p class="empty">Elige un país en el mapa o en la lista para descubrir su historia, su folclore, su música, su gastronomía, su arquitectura, su literatura, su cine, su pintura, su forma de hablar y su vocabulario.</p>';
+ loadV();
+};
+const pickPai=(id,scroll)=>{if(!PAIM[id])return;S.pai=id;S.pv=S.pv||{};const first=!S.pv[id];S.pv[id]=1;if(first)addPts(5,'Nuevo país explorado: '+PAIM[id].n+'. +5 puntos');else save();renderPaises();if(scroll){const o=$('#pai-'+id);if(o)o.scrollIntoView({behavior:'smooth',block:'start'})}};

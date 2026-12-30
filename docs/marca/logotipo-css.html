@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ELEnautas · logotipo para la cabecera, la cabecera compacta y el pie</title>
+<link rel="stylesheet" href="file:///c:/Users/noteb/OneDrive/Desktop/apps/letraele-node/client/assets/fonts/fonts.css">
+<style>
+/* ====== CSS PARA EL SITIO (copiar tal cual) ====== */
+
+/* Cabecera principal: fondo siempre claro (#fff o #e8f5fd), colores fijos */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo .lmark{width:64px;height:64px;margin-block:-6px;flex:none;overflow:visible;transition:transform .25s}
+.logo:hover .lmark{transform:rotate(-5deg) scale(1.06)}
+.logo .lmark .ti{transform-box:fill-box;transform-origin:50% 60%}
+.logo:hover .lmark .ti{animation:elenautas-tilde .8s ease-in-out}
+@keyframes elenautas-tilde{0%,100%{transform:none}30%{transform:rotate(-7deg) translateY(-1px)}65%{transform:rotate(5deg)}}
+.lword{display:inline-grid;grid-template-columns:auto 1fr;align-items:baseline;line-height:1;white-space:nowrap;margin-right:10px}
+.lword .l1,.lword .l2{font:800 2.1rem/.9 'Alegreya',Georgia,serif;letter-spacing:-.012em;background:none;padding:0;border-radius:0;box-shadow:none;transform:none}
+.lword .l1{color:#e4002b}
+.lword .l2{color:#151a33;justify-self:start}
+.lword small{grid-column:1/-1;font:700 .95rem/1 'Alegreya Sans',system-ui,sans-serif;font-variant-caps:all-small-caps;letter-spacing:.11em;text-transform:none;color:#8a5a14;margin:.3rem 0 0 .12em}
+@media(max-width:600px){
+  .logo{gap:8px}
+  .logo .lmark{width:48px;height:48px;margin-block:-2px}
+  .lword .l1,.lword .l2{font-size:1.7rem}
+  .lword small{font-size:.8rem;letter-spacing:.08em;margin-top:.22rem}
+}
+@media(prefers-reduced-motion:reduce){.logo .lmark{transition:none}.logo:hover .lmark{transform:none}.logo:hover .lmark .ti{animation:none}}
+
+/* Pie de página sobre rojo #e4002b: el símbolo va en su placa blanca para que la tilde roja no se pierda */
+.flogo{display:flex;align-items:center;gap:14px;font:800 2rem/1 'Alegreya',Georgia,serif;color:#fff;margin:0}
+.flogo .lmark{width:62px;height:62px;padding:5px;flex:none;background:#fff;border-radius:18px;box-shadow:0 0 0 3px #151a33,5px 5px 0 3px #ffd200}
+.flogo b{font-weight:800;color:#ffd200}
+
+/* Cabecera compacta (fija, fondo blanco) */
+.hdmlogo{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.hdmlogo .lmark{width:36px;height:36px;flex:none}
+.hdmlogo b{font:800 1.4rem/1 'Alegreya',Georgia,serif;letter-spacing:-.01em;color:#151a33}
+.hdmlogo b i{font-style:normal;color:#e4002b}
+
+/* ====== Solo para esta página de muestra ====== */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Alegreya Sans',sans-serif;color:#151a33;background:#f4f1ea}
+.demo{padding:26px 40px}
+.lbl{font:700 .78rem/1 'Alegreya Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6077;margin:0 0 14px}
+.hd{display:flex;align-items:center;gap:30px;padding:18px 28px;border-bottom:4px solid #e4002b}
+.hd nav{display:flex;gap:18px;margin-left:auto;font:700 1rem 'Alegreya Sans';color:#151a33}
+.blanco{background:#fff}.celeste{background:#e8f5fd}
+.pie{background:#e4002b;padding:28px;color:#fff}
+.pie p{margin:10px 0 0;font-size:1rem;color:#fff}
+.mini{background:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;box-shadow:0 2px 0 #e3e6ee}
+.mini span{margin-left:auto;font:700 .95rem 'Alegreya Sans';color:#151a33}
+.row{display:flex;gap:26px;align-items:flex-start}
+iframe{border:0;display:block;background:#fff;box-shadow:0 0 0 1px #d6d9e2}
+body.solo>*:not(.solo){display:none}
+body.solo{background:#fff}
+body.solo .demo{padding:0}
+</style>
+</head>
+<body>
+<section class="demo">
+  <p class="lbl">1 · Cabecera principal sobre blanco y sobre #e8f5fd (escritorio)</p>
+  <div class="hd blanco"><a class="logo" href="#inicio" aria-label="ELEnautas, página de inicio"><i class="m"></i><span class="lword" aria-hidden="true"><span class="l1">ELE</span><span class="l2">nautas</span><small>Español de otro planeta</small></span></a><nav>Aprender · Enseñar · Cómics · Vídeos</nav></div>
+  <div class="hd celeste"><a class="logo" href="#inicio" aria-label="ELEnautas, página de inicio"><i class="m"></i><span class="lword" aria-hidden="true"><span class="l1">ELE</span><span class="l2">nautas</span><small>Español de otro planeta</small></span></a><nav>Aprender · Enseñar · Cómics · Vídeos</nav></div>
+</section>
+<section class="demo solo" id="movil">
+  <p class="lbl">1b · Cabecera en móvil (max-width:600px)</p>
+  <div class="hd blanco movilhd"><a class="logo" href="#inicio" aria-label="ELEnautas, página de inicio"><i class="m"></i><span class="lword" aria-hidden="true"><span class="l1">ELE</span><span class="l2">nautas</span><small>Español de otro planeta</small></span></a></div>
+</section>
+<section class="demo">
+  <div class="row"><iframe id="ifr" width="380" height="118" title="móvil"></iframe>
+  <div style="flex:1">
+  <p class="lbl">2 · Cabecera compacta (al hacer scroll)</p>
+  <div class="mini"><a class="hdmlogo" href="#inicio" aria-label="ELEnautas, página de inicio"><i class="m"></i><b><i>ELE</i>nautas</b></a><span>Mi cuenta</span></div>
+  </div></div>
+</section>
+<section class="demo">
+  <p class="lbl">3 · Pie de página sobre rojo #e4002b</p>
+  <div class="pie"><h2 class="flogo"><i class="m"></i><span><b>ELE</b>nautas</span></h2><p>© 2026 ELEnautas · Todos los derechos reservados · @elenautas</p></div>
+</section>
+<script>
+const M='<svg class="lmark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#151a33" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 61C10.5 53 19 48.2 32 48.2S53.5 53 53.5 61Q53.5 62.7 51.8 62.7H12.2Q10.5 62.7 10.5 61Z" fill="#c98d2e"/><path d="M21.5 50c-3.8 2.2-3.8 7 .6 7.9s8.6-.6 13.4-.8" fill="none" stroke-width="4.6"/><path d="M21.5 50c-3.8 2.2-3.8 7 .6 7.9s8.6-.6 13.4-.8" fill="none" stroke="#a8701f" stroke-width="2" stroke-dasharray="1.5 1.2" stroke-linecap="butt"/><rect x="35.5" y="54" width="9.5" height="6" rx="2" fill="#151a33" stroke-width="1.5"/><rect x="20.5" y="44.6" width="23" height="6" rx="3" fill="#a8701f"/><circle cx="32" cy="32.6" r="15" fill="#d9a03f"/><path class="ti" fill="#e4002b" d="M14.6 11.4C16.8 6.2 20.6 2.9 25.2 2.9C29.4 2.9 31.8 5.4 34.8 6.8C37.6 8.1 40.4 8.1 43.2 6.1C44.6 5.1 45.8 3.9 47 3.1C49.4 1.8 51.2 4 50.2 6C48 11.2 44 14.6 39.4 14.6C35.2 14.6 32.4 12.4 29.4 11.1C26.8 10 24.2 9.8 21.6 11.4C20 12.4 18.8 13.5 17.8 14.3C16.2 15.5 13.8 13.6 14.6 11.4Z"/></g><circle cx="38.4" cy="57" r="1.5" fill="#e4002b"/><circle cx="42.1" cy="57" r="1.5" fill="#ffd200"/><ellipse cx="32" cy="34" rx="11.3" ry="9" fill="#151a33"/><ellipse cx="27.4" cy="34.8" rx="2.2" ry="2.9" fill="#fff6dc"/><ellipse cx="36.6" cy="34.8" rx="2.2" ry="2.9" fill="#fff6dc"/><path d="M22.8 31.2c.8-2.6 3-4.1 5.6-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+document.querySelectorAll('i.m').forEach(e=>e.outerHTML=M);
+if(location.hash==='#solo'){document.body.classList.add('solo');}
+else{document.getElementById('ifr').src=location.href.split('#')[0]+'#solo';document.getElementById('movil').style.display='none';}
+</script>
+</body>
+</html>

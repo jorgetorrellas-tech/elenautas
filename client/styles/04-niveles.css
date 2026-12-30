@@ -1,0 +1,11 @@
+.lvsec{background:var(--lb);padding-block:30px}
+.lvhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:start;margin-bottom:18px}
+.lvhead p{margin:0 0 4px;max-width:72ch}
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ucard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--lc);text-decoration:none;color:var(--ink)}
+.ucard:hover{border-color:var(--co);border-left-color:var(--lc)}
+.ucard .emb{width:72px;height:72px;grid-row:span 5}
+.ug{font-size:.88rem;color:var(--soft)}
+.ut{font:700 1.3rem/1.1 var(--disp);color:var(--co)}
+.uf{font-size:.95rem;padding-top:6px;border-top:1px solid var(--line)}
+.us{font-size:.88rem;font-weight:700}

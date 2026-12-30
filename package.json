@@ -1,0 +1,24 @@
+{
+  "name": "elenautas",
+  "version": "21.0.0",
+  "description": "ELEnautas: lengua, literatura, cine, música y cultura para ELE y EFE, con cuentas de profesores y alumnos, voz neuronal, asistente, tablón y ofertas de trabajo, servida con Node.js",
+  "main": "src/app.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/construir.js",
+    "prestart": "node scripts/construir.js",
+    "start": "node src/app.js",
+    "dev": "node scripts/construir.js --dev && node --watch src/app.js",
+    "mensajes": "node scripts/mensajes.js",
+    "tablon": "node scripts/tablon.js",
+    "ofertas": "node scripts/ofertas.js",
+    "voz:instalar": "node scripts/instalar-voz.js",
+    "cuentas": "node scripts/cuentas.js",
+    "correo": "node scripts/correo.js",
+    "datos": "node scripts/datos.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED"
+}

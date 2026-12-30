@@ -1,0 +1,54 @@
+/* ===== ns37: Sobre nosotros ===== */
+.ns37{max-width:1040px}
+.ns37hero{display:grid;grid-template-columns:auto 1fr;gap:20px 32px;align-items:center;background:#151a33;color:#fff;border-radius:26px;padding:28px 34px;box-shadow:7px 7px 0 var(--amarillo,#ffd200);margin:6px 0 30px}
+.ns37hero h1{color:#fff;margin:.1rem 0 .4rem}
+.ns37emb{width:150px;height:150px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.ns37k{margin:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;color:#ffd200}
+.ns37lead{margin:0;max-width:60ch;font-size:1.15rem;line-height:1.55;color:#eef0fb}
+#ns37out h2{font-family:'Alegreya',Georgia,serif;font-size:clamp(1.45rem,2.6vw,1.9rem);margin:0 0 .6rem}
+#ns37out section{margin:0 0 34px}
+#ns37out p{line-height:1.7;max-width:72ch}
+.ns37yo{display:grid;grid-template-columns:auto 1fr;gap:18px 30px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:8px solid #e4002b;border-radius:22px;padding:24px 28px}
+.ns37foto{background:radial-gradient(circle at 50% 45%,#ffe9a8 0,#ffd200 55%,#f4b400 100%);border-radius:50%;width:170px;height:170px;display:grid;place-items:center;overflow:hidden}
+.ns37foto svg{margin-top:18px}
+.ns37lejos,.ns37alum{padding:0 4px}
+.ns37cita{margin:18px 0 0;padding:18px 24px;border-left:6px solid var(--amarillo,#ffd200);background:var(--panel);border-radius:0 18px 18px 0;font-family:'Alegreya',Georgia,serif;font-size:1.2rem;font-style:italic}
+.ns37cita p{margin:0}
+.ns37ruta,.ns37grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:8px 0 14px}
+.ns37card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;position:relative}
+.ns37card h3{margin:.35rem 0 .35rem;font-size:1.08rem}
+.ns37card p{margin:0;font-size:.97rem;line-height:1.55!important}
+.ns37ic{font-size:1.7rem;line-height:1}
+.ns37ruta .ns37card{border-top:6px solid #1f3fae}
+.ns37ruta .ns37card:nth-child(2){border-top-color:#0f8a4c}
+.ns37ruta .ns37card:nth-child(3){border-top-color:#a86f00}
+.ns37ruta .ns37card:nth-child(4){border-top-color:#e4002b}
+.ns37links{display:flex;flex-wrap:wrap;gap:10px}
+.ns37det{background:var(--panel);border-radius:14px;padding:10px 16px}
+.ns37det summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.ns37pub{margin:10px 0 4px}
+.ns37astro{display:grid;grid-template-columns:auto 1fr;gap:16px 24px;align-items:center;background:#151a33;color:#fff;border-radius:22px;padding:22px 26px;margin:20px 0}
+.ns37astro h3{color:#ffd200;margin:0 0 .4rem;font-size:1.2rem}
+.ns37astro p{margin:0;color:#eef0fb}
+.ns37astro img{width:120px;height:120px}
+.ns37h3{margin:24px 0 .4rem;font-size:1.2rem}
+.ns37chr{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ns37chr li{background:var(--card);border:1px solid var(--line);border-bottom:5px solid var(--c,#1f3fae);border-radius:18px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ns37chr b{font-size:1.05rem}
+.ns37chr span:not(.ns37av){font-size:.88rem;line-height:1.4;color:var(--soft)}
+.ns37av{display:block}
+.ns37gracias{background:linear-gradient(135deg,#e4002b,#c8102e);color:#fff;border-radius:24px;padding:26px 30px;box-shadow:6px 6px 0 var(--amarillo,#ffd200)}
+#ns37out .ns37gracias h2{color:#fff}
+.ns37gracias p{font-size:1.12rem;color:#fff}
+.ns37firma{font-family:'Alegreya',Georgia,serif;font-style:italic;font-size:1.4rem!important;margin:.4rem 0 0;text-align:right;max-width:none!important}
+.ns37cont .maredes a{color:var(--ink)}
+@media(max-width:700px){
+ .ns37hero{grid-template-columns:1fr;text-align:center;padding:22px 18px;justify-items:center}
+ .ns37emb{width:110px;height:110px}
+ .ns37yo{grid-template-columns:1fr;justify-items:center;padding:20px 18px}
+ .ns37astro{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 18px}
+ .ns37chr{grid-template-columns:repeat(2,1fr)}
+ .ns37gracias{padding:22px 18px}
+}
+:root[data-hc="1"] .ns37hero,:root[data-hc="1"] .ns37astro,:root[data-hc="1"] .ns37gracias{background:#000;box-shadow:none}
+@media print{.ns37hero,.ns37astro,.ns37gracias{background:#fff!important;color:#000!important;box-shadow:none}.ns37hero h1,.ns37astro h3,.ns37gracias p,.ns37gracias h2{color:#000!important}}

@@ -1,0 +1,33 @@
+/* ELEnautas · Tareas en grupo en todos los apartados */
+/* ---------- Tareas en grupo en todos los apartados ---------- */
+const GRP20T={
+ 'gc-':'Cómic en grupo: en grupos de tres, crear una historieta de cuatro viñetas en la que «{t}» aparezca al menos cinco veces. Otro grupo busca los ejemplos y explica por qué se usa esa forma.',
+ 'u-':'Lectura dramatizada: en grupos de cuatro, repartir los papeles, preparar una lectura en voz alta de un fragmento de «{t}» y cambiar el final. La clase vota el final más sorprendente.',
+ 'f-':'Tráiler en grupo: en grupos de cuatro, escribir el guion de un tráiler de un minuto de «{t}» (narrador, dos personajes y una frase final) y representarlo ante la clase.',
+ 'tarea-':'Reparto de papeles: en grupos de cuatro (coordinador, redactor, revisor y portavoz), hacer la tarea «{t}» y presentar el resultado en tres minutos.',
+ 'ficha-':'Concurso de equipos: en grupos de tres, preparar cinco preguntas sobre «{t}» para el equipo contrario; gana el equipo que acierte más.',
+ 'can-':'Videoclip en grupo: en grupos de cuatro, escribir el guion de un videoclip para «{t}»: cinco escenas, el lugar y lo que pasa en cada una. Presentarlo con dibujos o fotos.',
+ 'art-':'Entrevista en grupo: en grupos de tres, preparar diez preguntas para entrevistar a {t}; un estudiante hace de artista y responde con lo aprendido.',
+ 'efe-':'Simulación profesional: en grupos de cuatro, repartir los papeles (cliente, profesional, observador y portavoz), representar una situación de «{t}» y comentar qué fórmulas han funcionado mejor.',
+ 'pr-':'Presentación en relevos: en grupos, cada miembro presenta una parte de «{t}» en un minuto; al final, el grupo lanza una pregunta a la clase.',
+ 'gal-':'Museo vivo: en grupos de tres, elegir una obra de «{t}», reproducir la escena como estatuas vivientes y explicar qué representa; la clase adivina el título.',
+ 'acg-':'Póster académico: en grupos de tres, resumir «{t}» en un póster con una pregunta de investigación, tres ideas clave y una fuente.',
+ 'pue-':'Puente cultural: en grupos, comparar «{t}» con una tradición de los países del grupo y preparar una cartulina con tres semejanzas y tres diferencias.',
+ 'rit-':'Ritmo en grupo: en grupos de cuatro, presentar «{t}» con el ritmo marcado con palmas y cinco palabras clave de la sección.',
+ 'flamenco':'Tablao de clase: en grupos, elegir un palo, marcar su compás con palmas y presentar a la clase tres datos de su origen.',
+ 'pod-':'Pódcast en grupo: en grupos de tres, grabar o representar un episodio de dos minutos que continúe «{t}», con presentador, invitado y una pregunta para la audiencia.',
+ 'dic-':'Dictado en cadena: en grupos de cuatro, un estudiante dicta una frase de «{t}», el siguiente la escribe y dicta la siguiente; al final, comparar con el original y corregir en equipo.',
+ 'pai-':'Agencia de viajes: en grupos de tres, diseñar un viaje de cinco días por {t} con itinerario, presupuesto y una recomendación cultural, y presentarlo como si fuera un anuncio.',
+ 'fg-':'Explicadores: en grupos de tres, preparar una explicación de dos minutos de «{t}» para un grupo de nivel inferior, con un dibujo y tres ejemplos.'};
+const GRP20G='En grupos de tres o cuatro, repartir los papeles (portavoz, secretario o secretaria, moderador o moderadora y guardián del tiempo) y preparar en quince minutos un producto sobre «{t}»: un póster, una presentación breve o un juego de preguntas para otro equipo.';
+const grp20Txt=(k,t)=>{const p=Object.keys(GRP20T).find(x=>k.startsWith(x));return (p?GRP20T[p]:GRP20G).replace(/\{t\}/g,t||'la actividad')};
+const grp20Box=(k,t)=>'<details class="grp20 card" data-k="'+esc(k)+'"><summary><b>👥 Tarea en grupo</b></summary><p>'+esc(grp20Txt(k,t))+'</p><p class="mini">Cada grupo evalúa a otro con tres criterios: contenido, uso del español y trabajo en equipo. Si la clase usa el <a href="#aula-virtual">aula virtual</a>, quien la da puede abrir una sala de trabajo por equipo.</p></details>';
+const grp20Mount=()=>{try{X30R.forEach(R=>{$$(R.sel).forEach(el=>{let k='';try{k=R.key(el)}catch(e){k=''}if(!k||el.querySelector('.pg18,.grp20box'))return;const cur=[...el.children].find(c=>c.classList&&c.classList.contains('grp20'));if(cur&&cur.dataset.k===k)return;if(cur)cur.remove();
+  const t=(X30C[k]&&X30C[k].S&&X30C[k].S.t)||((el.querySelector('h1,h2,h3')||{}).textContent||'').trim();el.insertAdjacentHTML('beforeend',grp20Box(k,t))})})}catch(e){}};
+/* tarea en grupo al final de cada apartado que no tenga una propia */
+const GRP20NO=['inicio','cuenta','privacidad','aviso-legal','nosotros','aula-virtual','galeria','formacion','tema','clases-online','conversacion','gramatica-funcional','gramatica-inductiva','lenguas-contacto','aicle','buscar','contacto','sugerencias','mapa','infografia','autores-elenautas','cookies','conversar'];
+const GRP20V={gramatica:'Mural de reglas: en grupos de tres, elegir una regla de esta sección, inventar un dibujo que la explique y cinco ejemplos de la vida diaria; colgar el mural y votar el más claro.',contrastiva:'Detectives de errores: en grupos de hablantes de la misma lengua, buscar tres errores típicos que se cometen en español, explicar de dónde vienen y preparar un minipóster con la forma correcta.',juegos:'Torneo de clase: en grupos de cuatro, elegir un juego de esta sección, adaptarlo con el vocabulario de la semana y retar a otro equipo.',musica:'Lista de clase: en grupos, elegir tres canciones de la sección para una fiesta de la clase y justificar la elección con dos argumentos para cada una.',misiones:'Misión en equipo: en grupos de cuatro, elegir una misión y repartir las pruebas; gana el equipo que complete más pruebas con la explicación correcta.'};
+const grp20View=v=>{if(!v||GRP20NO.includes(v))return;const V=document.querySelector('.view[data-view="'+v+'"]');if(!V||V.querySelector(':scope > .grp20v'))return;const t=(typeof TIT!=='undefined'&&TIT[v])||v;
+ V.insertAdjacentHTML('beforeend','<aside class="wrap grp20v"><div class="card grp20box"><h2 class="h4">👥 Tarea en grupo para este apartado</h2><p>'+esc(GRP20V[v]||GRP20G.replace(/\{t\}/g,t))+'</p><p class="mini">Roles: portavoz, secretario o secretaria, moderador o moderadora y guardián del tiempo. Duración orientativa: quince minutos y dos de presentación por equipo.</p></div></aside>')};
+/* plan de clase: si no tiene tarea en grupo, se añade una */
+const grp20Def=p=>'En grupos de tres o cuatro, con roles repartidos (portavoz, secretario, moderador y guardián del tiempo), preparar un producto sobre «'+xStrip(p.t||'la clase')+'»: un póster, una presentación de dos minutos o un juego de preguntas para otro equipo.';

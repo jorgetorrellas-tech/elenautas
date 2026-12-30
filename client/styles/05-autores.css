@@ -1,0 +1,26 @@
+.ahero{background:var(--o)}
+.tlcard{background:var(--card);border-radius:18px;padding:clamp(14px,2.5vw,26px);border:1px solid var(--line)}
+.tlleg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tlleg span{display:inline-flex;align-items:center;gap:6px;font-size:.92rem}
+.tlleg span::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--c)}
+.tlg{display:grid;grid-template-columns:minmax(7em,13em) minmax(0,1fr);row-gap:8px;column-gap:14px;position:relative}
+.tlbands{grid-column:2;position:relative}
+.tlbands i{position:absolute;top:0;bottom:0;border-radius:6px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.tln{font-size:.95rem;line-height:1.2;text-decoration:none;color:var(--ink);align-self:center}
+.tln b{display:block;font-family:var(--disp);font-size:1.05rem}
+.tln span{font-size:.82rem;color:var(--soft);white-space:nowrap}
+.tlt{grid-column:2;position:relative;height:30px;align-self:center}
+.tlt .life{position:absolute;top:8px;height:14px;border-radius:7px;background:var(--c)}
+.tlt .work{position:absolute;top:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+.tlax{grid-column:2;position:relative;height:24px;border-top:2px solid var(--ink)}
+.tlax span{position:absolute;top:2px;translate:-50% 0;font-size:.85rem;font-variant-numeric:tabular-nums}
+.events{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:560px){.tlg{grid-template-columns:6.5em minmax(0,1fr);column-gap:8px}.tln b{font-size:.92rem}.tlax span:nth-child(even){display:none}}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:22px}
+@media(max-width:400px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.acard{background:var(--card);border-radius:18px;padding:20px;border-top:10px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.acard .ah{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.acard .emb{width:84px;height:84px}
+.acard h3{margin:0}
+.acard p{margin:0 0 6px}
+.dato{background:color-mix(in srgb,var(--sb1) 22%,var(--card));border-radius:10px;padding:10px 12px}

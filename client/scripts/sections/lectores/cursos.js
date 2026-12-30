@@ -1,0 +1,21 @@
+/* ELEnautas · Profesores lectores: sesiones, programa e impresión */
+/* Lectores */
+const SESBL=[['Calentamiento y gamificación',15,7],['Presentación cognitiva',20,null],['Práctica contrastiva',25,8],['Tarea individual',20,9],['Tarea en equipo',30,10],['Cierre y fonética',10,null]];
+const lectNotes=(sx,G)=>{if(!G)return '';const tg=sx[11].split(' ');const ns=tg.filter(t=>G.gram[t]).map(t=>G.gram[t]);return ns.length?'<div class="lnote"><h5>Con tu grupo de '+G.n+'</h5><ul>'+ns.map(n=>'<li>'+iso(n)+'</li>').join('')+'</ul></div>':''};
+const sesHTML=(c,sx,i,G,print)=>{const gc=GC.find(g=>g.id===sx[2]);
+ return (print?'<section class="psess">':'<details class="ses"'+(i===0?' open':'')+'><summary>')+'<span class="snum">'+(i+1)+'</span><span class="stit">'+sx[0]+'</span><span class="sh">2 horas</span>'+(print?'':'</summary>')
+  +'<div class="sbody"><p class="sobj"><b>Objetivo comunicativo:</b> '+sx[1]+'</p>'
+  +'<div class="scols"><div><dl class="sdl"><div><dt>Gramática cognitiva</dt><dd>'+sx[3]+(gc&&!print?' <a href="#gc-'+gc.id+'">Ver la explicación completa</a>':'')+'</dd></div><div><dt>Léxico</dt><dd>'+sx[4]+'</dd></div><div><dt>Fonética</dt><dd>'+sx[5]+'</dd></div><div><dt>Cultura</dt><dd>'+sx[6]+'</dd></div></dl></div>'+(print?'':'<div>'+gfig(sx[2])+'</div>')+'</div>'
+  +'<ol class="sblk">'+SESBL.map(b=>'<li><span class="bmin">'+b[1]+' min</span><b>'+b[0]+'</b>'+(b[2]!==null?'<span>'+sx[b[2]]+'</span>':b[0]==='Presentación cognitiva'?'<span>'+(gc?gc.i:sx[3])+'</span>':'<span>'+sx[5]+' Cada estudiante anota una palabra nueva y una duda para la próxima sesión.</span>')+'</li>').join('')+'</ol>'
+  +lectNotes(sx,G)+lectRef(c,sx,i,G,print)+lect21Mat(c,sx,i,G,print)+'</div>'+(print?'</section>':'</details>')};
+const courseHead=(c,G,print)=>'<div class="chead"><p class="gtags"><span class="lvb" style="--c:'+GL[c.lv].c+'">'+c.lv+'</span><span class="dtag">30 horas · 15 sesiones de 2 horas</span></p><h2>'+c.t+'</h2><p>'+c.d+'</p></div>'
+ +'<div class="ccols"><div class="card"><h3>Objetivos</h3><ul>'+c.obj.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="card"><h3>Evaluación</h3><p>'+c.ev+'</p><h3>Proyecto final</h3><p>'+c.fin+'</p></div></div>'
+ +(G?'<div class="gprof"><h3>Tu grupo · '+G.n+'</h3><p class="mini">Lenguas del alumnado: '+G.len+'</p><div class="gpcols"><section><h4>Diferencias culturales en el aula</h4><ul>'+G.cult.map(x=>'<li>'+x+'</li>').join('')+'</ul></section><section><h4>Fonética: lo que más cuesta</h4><ul>'+G.fon.map(x=>'<li>'+iso(x)+'</li>').join('')+'</ul><h4>Ideas para este grupo</h4><ul>'+G.aula.map(x=>'<li>'+x+'</li>').join('')+'</ul></section></div>'
+  +(G.cl.length&&!print?'<p class="gplinks">Gramática contrastiva y pronunciación: '+G.cl.filter(id=>CLM[id]).map(id=>'<button type="button" class="lnk" data-act="lg-go" data-lg="'+id+'">'+CLM[id].n+'</button>').join(' · ')+'</p>':'')+'</div>':'');
+const renderLect=()=>{const lv=S.llv||'A1',c=CURSOS.find(x=>x.lv===lv)||CURSOS[0],G=LECT.find(x=>x.id===(S.lgr||S.pais))||null;
+ $('#ltabs').innerHTML=CURSOS.map(x=>'<button type="button" data-act="llv" data-l="'+x.lv+'" style="--c:'+GL[x.lv].c+'" aria-pressed="'+(x===c?'true':'false')+'"><b>'+x.lv+'</b><span>'+x.t+'</span></button>').join('');
+ $('#lgrp').innerHTML='<option value="">Elige el país del grupo</option>'+LECT.map(g=>'<option value="'+g.id+'"'+(G===g?' selected':'')+'>'+g.n+'</option>').join('');
+ $('#lout').innerHTML=courseHead(c,G,false)+lectAdapt(c,G,false)+lect21Map(c,G)+'<div class="row" style="margin:6px 0 16px"><button type="button" class="btn ghost" data-act="lprint">Imprimir el programa'+(G?' para '+G.n:'')+'</button></div><h3 class="h3">Las quince sesiones</h3><div class="sesl">'+c.ses.map((sx,i)=>sesHTML(c,sx,i,G,false)).join('')+'</div>';
+};
+const lectPaper=()=>{const lv=S.llv||'A1',c=CURSOS.find(x=>x.lv===lv)||CURSOS[0],G=LECT.find(x=>x.id===(S.lgr||S.pais))||null;
+ return '<article class="paper"><header class="ph"><span class="plogo">'+LOGOSVG+'<b>ELEnautas</b> · Profesores lectores</span><span class="plv">Curso '+c.lv+(G?' · '+G.n:'')+'</span></header>'+courseHead(c,G,true)+lectAdapt(c,G,true)+lect21Map(c,G,true)+c.ses.map((sx,i)=>sesHTML(c,sx,i,G,true)).join('')+'<footer class="pf">ELEnautas · Curso de 30 horas · metodología cognitiva y contrastiva</footer></article>'};

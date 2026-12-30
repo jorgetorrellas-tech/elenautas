@@ -1,0 +1,31 @@
+/* v34 · Diapositivas de explicación del tema (modo presentación, página de la clase e impresión) */
+.pxe h3{color:var(--c);font-size:1.05em;margin:.7em 0 .25em}
+.pxe h3:first-child{margin-top:0}
+.pxe p{margin:.3em 0;line-height:1.45}
+.pxe .pxeq{font-style:italic;padding-left:.8em;border-left:3px solid var(--c)}
+.pxe .pxen,.pxesrc{font-size:.72em;color:#6b6880}
+.pxesrc{margin-top:.8em}
+.pxetw{overflow-x:auto}
+.pxet{border-collapse:collapse;width:100%;font-size:.88em}
+.pxet th,.pxet td{border:1px solid #d8d4e8;padding:.35em .6em;text-align:left;vertical-align:top}
+.pxet th{background:var(--c);color:var(--fg,#fff)}
+.pxet tbody tr:nth-child(odd) td{background:#f4f2fb}
+.pxeerr td:first-child{color:#b3261e;font-weight:700}
+.pxeerr td:nth-child(2){color:#0f7a3e;font-weight:700}
+.pxesec .pxed>summary{cursor:pointer;font-weight:700;color:var(--c)}
+.pxesec .pxeslide{border:1px solid #e3e0ef;border-radius:14px;padding:12px 16px;margin:12px 0;background:#fff}
+.pxesec .pxeslide h3{margin:0 0 .4em;font-size:1.1rem}
+.pxesec .pxe h4{color:var(--c);margin:.6em 0 .2em}
+.pxesec .pxet th{background:#efeaf9;color:#22203a}
+/* en pantallas estrechas, cada fila de la tabla pasa a ser una ficha con el nombre de la columna delante
+   (con tres o cuatro columnas el texto quedaba en columnas de 60 px y se leía en vertical) */
+@media (max-width:640px){
+ .pxet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .pxet,.pxet tbody,.pxet tr,.pxet td{display:block;width:100%;box-sizing:border-box}
+ .pxet tr{border:1px solid #d8d4e8;border-radius:10px;margin:0 0 8px;overflow:hidden}
+ .pxet td{border:0;border-top:1px solid #ece9f5}
+ .pxet td:first-child{border-top:0}
+ .pxet td[data-h]::before{content:attr(data-h);display:block;font-size:.78em;font-weight:700;color:#5c5670;text-transform:none}
+ .pxet tbody tr:nth-child(odd) td{background:#fff}
+ .pxet tbody tr td:first-child{background:#f4f2fb}
+}

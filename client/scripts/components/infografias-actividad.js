@@ -1,0 +1,66 @@
+/* ELEnautas · Infografías: actividad con personajes y versión para el profesor */
+/* ===== Infografías más completas: actividad con los personajes («¿Quién tiene razón?»), tarea comunicativa y versión para el profesor ===== */
+/* La literatura la presenta Candela */
+const IG19OTROS={jorge:['candela','odair'],candela:['jorge','odair'],odair:['jorge','candela'],livia:['jorge','odair']};
+/* pregunta para la actividad de los personajes: {q, ok, bad, fb} */
+const ig19Q=(q,o,c,fb)=>{if(!q||!o||o.length<2)return null;const ok=o[c],bad=o[(c+1)%o.length];return {q:xStrip(q),ok:xStrip(ok),bad:xStrip(bad),fb:xStrip(fb||'')}};
+const ig19QArr=a=>a&&a.length>=3?{q:xStrip(a[0]),ok:xStrip(a[1]),bad:xStrip(a[2]),fb:xStrip(a[4]||'')}:null;
+const IG19RUB={
+ Gramática:['Usa la forma con corrección','Elige bien el significado en contexto','Se entiende lo que quiere comunicar'],
+ Clases:['Comprende el texto y el vídeo','Usa el vocabulario y las frases de la clase','Completa la tarea con un compañero'],
+ EFE:['Usa los términos del ámbito','Adecua el registro a la situación profesional','Resuelve la simulación con eficacia'],
+ Literatura:['Comprende el sentido del texto','Relaciona la obra con su época','Expresa una opinión personal argumentada']};
+const ig19Aug=R=>{
+ Object.keys(R).forEach(k=>{const o=R[k];let steps=null,obj='',err='',task='';
+  if(k.startsWith('tm-')){const t=TMM[k.slice(3)];if(!t)return;try{o.ch=tm20HostK(t);o.say=tm20SayT(t)}catch(e){o.ch='jorge';o.say=''}
+   o.qz=ig19QArr(t.q&&t.q[0]);task=t.tk;obj=t.fun.charAt(0).toUpperCase()+t.fun.slice(1)+'.';err=t.tip;
+   steps=[['Calentamiento',5,t.cal],['Vídeo',10,(t.vid&&t.vid[1]?t.vid[1]+' '+(t.vid[2]||''):'Vídeo de la clase con una tarea de escucha.')],['Lectura',10,'Lectura del texto de la clase y preguntas de comprensión (la primera está en «¿Quién tiene razón?»).'],['Gramática',10,(t.gr||[]).slice(0,2).join(' · ')],['Producción',10,t.prod],['Cierre',5,t.tk]]}
+  else if(k.startsWith('gc-')){const g=gcGet(k.slice(3));if(!g)return;o.ch='jorge';o.say='¡Hola! Soy Jorge. Te explico '+g.t.toLowerCase()+' para que lo uses al hablar.';
+   o.qz=g.q?ig19Q(g.q.q,g.q.o,g.q.c,g.q.fb):null;task='Con un compañero: escribir tres frases sobre la propia vida con esta estructura y leerlas en voz alta. ¿Las ha entendido bien el otro?';obj=chCut(xStrip(g.i),220);err=xStrip(g.oj||'');
+   steps=[['Activa',5,'Proyecta la infografía y lanza la pregunta de Jorge: '+(o.qz?o.qz.q:'¿qué sabes de este tema?')],['Descubre',10,chCut(xStrip(g.i),200)],['Practica',10,'Analizar los usos y ejemplos de la infografía y resolver «¿Quién tiene razón?».'],['Comunica',15,task],['Cierra',5,'Billete de salida: cada estudiante escribe un ejemplo propio y lo entrega al salir.']]}
+  else if(k.startsWith('fch-')){const f=FCHM[k.slice(4)];if(!f)return;const q=(f.quiz||[])[0];o.qz=q?ig19Q(q.q,q.o,q.c,q.fb):null;task='Por parejas: contar algo de la propia vida usando '+f.t.toLowerCase()+'. El compañero toma nota y repite una frase.';obj=f.sub+'.';err=(f.ojo||[]).map(xStrip).join(' ');
+   steps=[['Activa',5,'Muestra la infografía y pregunta qué saben de '+f.t.toLowerCase()+'.'],['Explica',10,'Recorre los '+f.sl.length+' pasos de Jorge y la tabla de formas.'],['Practica',10,'Actividades 1 a 3 de la ficha (completa, clasifica, ordena).'],['Juega',15,'Juego de tablero de la ficha en grupos.'],['Cierra',5,'Prueba final de la ficha.']]}
+  else if(k.startsWith('efe-')){const a=EFE.find(x=>x.id===k.slice(4));if(!a)return;const it=a.ej&&a.ej.items&&a.ej.items[0];o.qz=it?ig19Q(it.q,it.o,it.c,it.fb):null;o.say='¡Hola! Soy Odair. '+chCut(a.d,110);task=chCut(a.tarea,260);obj=chCut(a.d,220);err=a.cl;
+   steps=[['Situación',5,'Presenta las situaciones del área: '+(EFS[a.id]||[]).slice(0,3).map(s=>s.t).join(', ')+'.'],['Léxico',10,'Trabajar el léxico esencial con las tarjetas de la infografía.'],['Fórmulas',10,(a.fr||[]).slice(0,2).join(' · ')],['Tarea',15,a.tarea],['Cierre',5,'Cada grupo comenta qué fórmula le ha sido más útil.']]}
+  else if(k.startsWith('efs-')){const p=k.slice(4).split('-'),s=(EFS[p[0]]||[]).find(x=>x.id===p.slice(1).join('-'));if(!s)return;o.qz=ig19QArr(s.q&&s.q[0]);o.say='¡Hola! Soy Odair. Situación: '+s.t.toLowerCase()+'.';task='Juego de rol por parejas. A: '+s.rA+' B: '+s.rB;obj=chCut(s.sit,220);err='';
+   steps=[['Situación',5,s.sit],['Léxico',10,(s.voc||[]).slice(0,4).map(v=>v[0]).join(', ')],['Modelo',10,s.mod?fsent(xStrip(s.mod)):'Lectura del modelo y de las fórmulas.'],['Simulación',15,'A: '+s.rA+' B: '+s.rB],['Cierre',5,s.ta]]}
+  else if(k.startsWith('lu-')){const u=UM[k.slice(3)];if(!u)return;const it=u.ej&&u.ej[0]&&u.ej[0].items&&u.ej[0].items[0];o.qz=it?ig19Q(it.q,it.o,it.c,it.fb):null;task=(u.pre&&u.pre[0])||'Cuenta a un compañero qué te ha gustado del texto y por qué.';obj='Leer '+u.obra+' y trabajar: '+u.foco.toLowerCase()+'.';err='';
+   steps=[['Antes de leer',5,(u.pre||[]).join(' ')],['Lectura',15,'Lectura guiada con el glosario y la voz de ELEnautas.'],['Comprensión',10,'Preguntas de comprensión (la primera está en «¿Quién tiene razón?»).'],['Gramática',10,u.gt||u.foco],['Cierre',5,'Cada estudiante comparte una frase del texto que le haya llegado.']]}
+  else if(k.startsWith('fl-')){o.ch='candela';o.say='¡Hola! Soy Candela. Te enseño esta gramática a través de la literatura.';const f=FM[k.slice(3)];obj=f?chCut(xStrip(f.idea),220):'';task='Busca en una lectura de ELEnautas dos frases que sigan esta regla y explícaselas a un compañero.';
+   steps=[['Activa',5,'Lanza la pregunta clave de la infografía.'],['Descubre',10,'Comparar las dos miradas del dibujo.'],['Lee',15,'Leer los ejemplos literarios y clasificarlos.'],['Escribe',10,task],['Cierra',5,'Puesta en común.']]}
+  else if(k.startsWith('au-')){const A=AU[k.slice(3)];if(!A)return;obj='Conocer a '+A.n+' y su época.';task='Elige una obra de la lista y presenta en un minuto por qué te gustaría leerla.';
+   steps=[['Presenta',5,chCut(A.bio,200)],['Época',10,chCut(A.ep,200)],['Obras',10,(A.obras||[]).join(' · ')],['Curiosidad',5,chCut(A.dato,200)],['Lectura',15,'Abre una lectura de ELEnautas de este autor y trabajar un fragmento.']]}
+  if(task&&!o.task)o.task=task;
+  if(steps)o.prof={obj,steps:steps.filter(s=>s[2]),err:err||(o.tip&&o.tipt==='¡Ojo!'?o.tip:''),rub:IG19RUB[o.grp]||IG19RUB.Clases}})};
+/* bocadillo con texto y cola hacia abajo */
+const ig19Bub=(x,y,w,txt,c,F,lines)=>{const L=igWrap(txt,Math.floor((w-28)/9.6)).slice(0,lines||5),h=L.length*24+22;let s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="#fff" stroke="'+c+'" stroke-width="2.5"/><path d="M'+(x+w/2-12)+' '+(y+h-1)+'l12 16l12-16z" fill="#fff" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="'+(x+w/2-13)+'" y="'+(y+h-4)+'" width="26" height="5" fill="#fff"/>';
+ L.forEach((l,i)=>{s+='<text x="'+(x+14)+'" y="'+(y+28+i*24)+'" font-family="'+F+'" font-size="18" fill="#22203a">'+igX(l)+'</text>'});return {s,h}};
+const ig19Char=(k,x,y,w,e)=>'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.round(w*1.2)+'" viewBox="0 0 200 240">'+CHR[k].g(e)+'</svg>';
+/* parte final de la infografía: actividad con personajes, tarea y, en la versión del profesor, secuencia y rúbrica */
+const ig19Tail=(o,y,W,c,F)=>{let b='';const Hd=t=>{b+='<text x="44" y="'+y+'" font-family="'+F+'" font-size="24" font-weight="800" fill="'+c+'">'+igX(t)+'</text><rect x="44" y="'+(y+10)+'" width="64" height="4" rx="2" fill="'+c+'"/>';y+=34};
+ const host=o.ch&&CHR[o.ch]?o.ch:(chFor(o.grp)||'jorge');
+ if(o.steps&&o.steps.length){Hd('Secuencia para una clase de '+o.steps.reduce((n,s)=>n+s[1],0)+' minutos');const TINT=['#fff3c4','#e3f2fd','#fde4ec','#e8f5e9','#f3e5f5','#fff0e0'];
+  o.steps.forEach((s,i)=>{const L=igWrap(xStrip(s[2]),60).slice(0,4),h=Math.max(64,30+L.length*24);b+='<rect x="44" y="'+y+'" width="'+(W-88)+'" height="'+h+'" rx="16" fill="'+TINT[i%TINT.length]+'"/><circle cx="84" cy="'+(y+h/2)+'" r="26" fill="'+c+'"/><text x="84" y="'+(y+h/2-2)+'" text-anchor="middle" font-family="'+F+'" font-size="18" font-weight="800" fill="#fff">'+s[1]+'</text><text x="84" y="'+(y+h/2+16)+'" text-anchor="middle" font-family="'+F+'" font-size="11" fill="#fff">min</text><text x="126" y="'+(y+28)+'" font-family="'+F+'" font-size="20" font-weight="800" fill="#22203a">'+(i+1)+'. '+igX(s[0])+'</text>';
+   L.forEach((l,j)=>{b+='<text x="126" y="'+(y+52+j*24)+'" font-family="'+F+'" font-size="17" fill="#22203a">'+igX(l)+'</text>'});y+=h+10});y+=24}
+ if(o.qz){Hd(o.sol?'Soluciones de «¿Quién tiene razón?»':'¿Quién tiene razón?');
+  if(o.sol){const L=igWrap('Pregunta: '+o.qz.q,66).concat(igWrap('Respuesta correcta: '+o.qz.ok,66),o.qz.fb?igWrap(o.qz.fb,66):[]).slice(0,7),h=L.length*26+24;b+='<rect x="44" y="'+(y-6)+'" width="'+(W-88)+'" height="'+h+'" rx="16" fill="#e8f5e9" stroke="#14b86a" stroke-width="2"/>';L.forEach((l,i)=>{b+='<text x="66" y="'+(y+20+i*26)+'" font-family="'+F+'" font-size="18" fill="#22203a">'+igX(l)+'</text>'});y+=h+30}
+  else{const O=(()=>{try{return ig20Otros(host,o.t)}catch(e){return IG19OTROS[host]||['candela','odair']}})(),good=(hs(o.t)%2),cw=(W-88-24)/3,A=[[host,'habla',o.qz.q],[O[0],good?'piensa':'feliz','Yo creo que: «'+(good?o.qz.bad:o.qz.ok)+'»'],[O[1],good?'feliz':'piensa','Para mí: «'+(good?o.qz.ok:o.qz.bad)+'»']];
+   const B=A.map((a,i)=>ig19Bub(44+i*(cw+12),y,cw,a[2],i?'#9b3fd1':c,F,6)),bh=Math.max(...B.map(x=>x.h));
+   b+='<rect x="34" y="'+(y-12)+'" width="'+(W-68)+'" height="'+(bh+24+cw*0.72+20)+'" rx="22" fill="'+c+'" fill-opacity=".06"/>';
+   B.forEach((x,i)=>{b+=x.s.replace(/y="(\d+(?:\.\d+)?)"/g,(m,v)=>'y="'+(+v+(bh-x.h))+'"').replace(/M([\d.]+) ([\d.]+)l12 16/,(m,a,v)=>'M'+a+' '+(+v+(bh-x.h))+'l12 16')});
+   const cy=y+bh+18;A.forEach((a,i)=>{const w=Math.min(150,cw*0.62);b+=ig19Char(a[0],44+i*(cw+12)+(cw-w)/2,cy,w,a[1])+'<text x="'+(44+i*(cw+12)+cw/2)+'" y="'+(cy+w*1.2+18)+'" text-anchor="middle" font-family="'+F+'" font-size="17" font-weight="800" fill="#22203a">'+CHR[a[0]].n+'</text>'});
+   y=cy+Math.min(150,cw*0.62)*1.2+58;
+   b+='<text x="'+(W/2)+'" y="'+(y-14)+'" text-anchor="middle" font-family="'+F+'" font-size="19" font-weight="700" fill="'+c+'">¿Quién tiene razón, '+CHR[O[0]].n+' o '+CHR[O[1]].n+'? Coméntalo con tu compañero.</text>';
+   o._sol=CHR[good?O[1]:O[0]].n;y+=20}}
+ if(o.errp){const L=igWrap(xStrip(o.errp),62).slice(0,6),h=L.length*26+60;b+='<rect x="44" y="'+(y-6)+'" width="'+(W-88)+'" height="'+h+'" rx="18" fill="#fde4ec" stroke="#c2185b" stroke-width="2"/><text x="66" y="'+(y+24)+'" font-family="'+F+'" font-size="21" font-weight="800" fill="#8e0f44">⚠️ Errores frecuentes y claves</text>';L.forEach((l,i)=>{b+='<text x="66" y="'+(y+54+i*26)+'" font-family="'+F+'" font-size="18" fill="#22203a">'+igX(l)+'</text>'});y+=h+28}
+ if(o.task){const L=igWrap(xStrip(o.task),60).slice(0,5),h=L.length*26+64;b+='<rect x="44" y="'+(y-6)+'" width="'+(W-88)+'" height="'+h+'" rx="18" fill="#fff3c4" stroke="#ffb800" stroke-width="2"/>'+ig19Char(host,W-44-86,y+2,64,'habla')+'<text x="66" y="'+(y+26)+'" font-family="'+F+'" font-size="21" font-weight="800" fill="#8a5a00">'+(o.prof0?'💬 Tarea comunicativa':'💬 ¡Te toca!')+'</text>';L.forEach((l,i)=>{b+='<text x="66" y="'+(y+56+i*26)+'" font-family="'+F+'" font-size="18" fill="#22203a">'+igX(l)+'</text>'});y+=h+28}
+ if(o.rub){Hd('Evaluación rápida');const cw=(W-88)/4,rh=58;b+='<rect x="44" y="'+(y-4)+'" width="'+(W-88)+'" height="'+(rh*(o.rub.length+1))+'" rx="14" fill="#fff" stroke="'+c+'" stroke-width="2"/>';['Criterio','En camino','Lo consigue','Destaca'].forEach((h,j)=>{b+='<text x="'+(j?44+cw*j+cw/2+cw*0.5*(j>0?0:0):60)+'" y="'+(y+24)+'" '+(j?'text-anchor="middle" ':'')+'font-family="'+F+'" font-size="17" font-weight="800" fill="'+c+'">'+h+'</text>'});
+  o.rub.forEach((r,i)=>{const yy=y+rh*(i+1);b+='<line x1="54" x2="'+(W-54)+'" y1="'+(yy-4)+'" y2="'+(yy-4)+'" stroke="#e3e1ee"/>';igWrap(r,24).slice(0,3).forEach((l,k)=>{b+='<text x="60" y="'+(yy+14+k*17)+'" font-family="'+F+'" font-size="15" fill="#22203a">'+igX(l)+'</text>'});['🌱','👍','🌟'].forEach((ic,j)=>{b+='<circle cx="'+(44+cw*(j+1)+cw/2)+'" cy="'+(yy+22)+'" r="13" fill="none" stroke="#c9c6da" stroke-width="2"/><text x="'+(44+cw*(j+1)+cw/2)+'" y="'+(yy+28)+'" text-anchor="middle" font-size="15">'+ic+'</text>'})});y+=rh*(o.rub.length+1)+28}
+ if(o._sol&&!o.sol){b+='<text x="'+(W/2)+'" y="'+(y+4)+'" text-anchor="middle" font-family="'+F+'" font-size="15" fill="#8a879c" transform="rotate(180 '+(W/2)+' '+(y-1)+')">Solución: tiene razón '+igX(o._sol)+'.</text>';y+=22}
+ return {b,y}};
+/* versión para el profesor: misma cabecera, con objetivo, secuencia, soluciones, errores frecuentes y rúbrica */
+const ig19ProfObj=o=>{const P=o.prof||{obj:'',steps:[],err:'',rub:IG19RUB.Clases};return {t:o.t,sub:'Guía para el profesor',lv:o.lv,c:o.c,ic:o.ic,ch:o.ch||chFor(o.grp)||'jorge',chE:'habla',say:'Hola, profe: así puedes usar esta infografía en clase, con soluciones y una rúbrica.',extra:P.obj?[['Objetivo',P.obj]]:null,steps:P.steps,qz:o.qz,sol:true,task:o.task,prof0:true,errp:P.err,rub:P.rub,foot:'Versión para docentes · '+(o.foot||''),grp:o.grp}};
+const igSVGP=o=>igSVG(ig19ProfObj(o));
+const v19ig=(a,b)=>{if(a==='igvar'){S.igvar=b.dataset.v;save();renderIgOne();return true}return false};
+
+const v19act=(a,b)=>v19az(a,b)||(typeof v19aula==='function'&&v19aula(a,b))||(typeof v19ig==='function'?v19ig(a,b):false);

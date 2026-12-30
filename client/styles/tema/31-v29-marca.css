@@ -1,0 +1,61 @@
+/* ===== v29: marca ELEnautas · copyright, marca de agua de los materiales y redes sociales ===== */
+/* fichas: marca de agua en mosaico (la imagen la crea components/marca.js en --wm) y pie con © */
+.paper{position:relative;background-image:var(--wm,none);background-repeat:repeat;background-size:300px 220px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pcopy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:8px;border-top:1px solid #d9d4e6;font-size:.78rem;line-height:1.4;color:#5c5670}
+@media print{body.pz-on .paper{background-image:var(--wm,none)}.pcopy{break-inside:avoid}}
+.dipcopy{margin:.6rem 0 0;color:#5c5670!important;font-size:.75rem}
+.pzcopy{margin:.2rem 0 0;font-size:.85rem;opacity:.75}
+/* enlaces a las redes */
+.maredes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.maredes a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.maredes svg{width:22px;height:22px;flex:none}
+.maredes a:focus-visible{outline:3px solid var(--amarillo,#ffd200);outline-offset:2px}
+.maat{margin-right:4px}
+/* pie: banda final con © y redes */
+.fcopy{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.35);margin-top:18px;padding-top:14px;padding-bottom:18px;color:#fff;font-size:.92rem}
+.fcopy p{margin:0}.fcopy a{color:#fff}
+.fcopy .maredes a{background:#fff;color:#c8102e;border-color:#fff}
+.fcopy .maredes a:hover{background:#ffd200;border-color:#ffd200;color:#151a33}
+/* portada: bloque «¿Encuentras al astronauta?» */
+.masig .masigin{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;background:#151a33;color:#fff;border-radius:22px;padding:26px 30px;box-shadow:6px 6px 0 var(--amarillo,#ffd200)}
+.masig h2{margin:.1rem 0 .5rem;color:#fff;font-family:'Alegreya',Georgia,serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem)}
+.masig p{margin:0;max-width:62ch;line-height:1.55}
+.masig .masigk{font-weight:700;letter-spacing:.06em;color:#ffd200}
+.masig .maredes a{background:#fff;color:#151a33;border-color:#fff}
+.masig .maredes a:hover{background:#ffd200;border-color:#ffd200}
+@media(max-width:700px){.masig .masigin{grid-template-columns:1fr;padding:20px}}
+/* contacto */
+.ctredes{margin-top:10px}.ctredes a{color:var(--ink)}
+/* chat: avisos de mensajes que se ven y saltan */
+.nvc.nvnew{border-left-width:8px;box-shadow:0 18px 44px rgba(20,18,40,.38)}
+.nvk{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#c8102e;margin-bottom:2px}
+.nvr{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:#c8102e;color:#fff;font-weight:700}
+.nvmute{flex-basis:100%;margin:0;padding:6px 10px 8px;font-size:.85rem;color:var(--soft)}
+.nvoc{position:absolute;left:0;bottom:68px;width:min(370px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid #006f86;border-radius:16px;box-shadow:0 14px 40px rgba(20,18,40,.32);padding:12px 14px;display:flex;flex-direction:column;gap:4px}.nvoc .nvot{font-size:.92em}.nvpb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nvc{flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ .nvb.salta{animation:nvsalta .9s cubic-bezier(.28,.84,.42,1) 3}
+ @keyframes nvsalta{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-16px) scale(1.08)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-6px) rotate(-6deg)}}
+ .nvc.nvnew{animation:nvpop .45s cubic-bezier(.2,1.4,.4,1)}
+ @keyframes nvpop{from{opacity:0;transform:translateY(24px) scale(.9)}}
+}
+.nvb.salta{box-shadow:0 0 0 6px rgba(200,16,46,.25),0 4px 14px rgba(20,18,40,.35)}
+
+/* ===== Logotipo: Ñauta, el astronauta de ELEnautas (oro de Villamayor, tilde roja y azul noche) ===== */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo .lmark{width:64px;height:64px;margin-block:-6px;flex:none;overflow:visible;transition:transform .25s}
+.logo:hover .lmark{transform:rotate(-5deg) scale(1.06)}
+.lmark .ti{transform-box:fill-box;transform-origin:50% 60%}
+.logo:hover .lmark .ti,.hdmlogo:hover .lmark .ti{animation:elenautas-tilde .8s ease-in-out}
+@keyframes elenautas-tilde{0%,100%{transform:none}30%{transform:rotate(-7deg) translateY(-1px)}65%{transform:rotate(5deg)}}
+.lword .l1,.lword .l2{font:800 2.1rem/.9 'Alegreya',Georgia,serif;letter-spacing:-.012em}
+.lword .l1{color:#e4002b}
+.lword .l2{color:#151a33}
+.lword small{font:700 .95rem/1 'Alegreya Sans',system-ui,sans-serif;font-variant-caps:all-small-caps;letter-spacing:.11em;color:#8a5a14;margin:.3rem 0 0 .12em}
+@media(max-width:600px){.logo{gap:8px}.logo .lmark{width:48px;height:48px;margin-block:-2px}.lword .l1,.lword .l2{font-size:1.7rem}.lword small{font-size:.8rem;letter-spacing:.08em;margin-top:.22rem}}
+.flogo{gap:14px}
+.flogo .lmark{width:62px;height:62px;padding:5px;flex:none;background:#fff;border-radius:18px;box-shadow:0 0 0 3px #151a33,5px 5px 0 3px #ffd200}
+.flogo b{color:#ffd200}
+.hdmlogo .lmark{width:36px;height:36px;flex:none}
+.hdmlogo b{color:#151a33}.hdmlogo b i{color:#e4002b}
+@media(prefers-reduced-motion:reduce){.logo .lmark{transition:none}.logo:hover .lmark{transform:none}.lmark .ti{animation:none!important}}

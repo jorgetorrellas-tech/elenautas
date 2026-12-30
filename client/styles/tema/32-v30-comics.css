@@ -1,0 +1,136 @@
+/* ELEnautas · v30 · Cómics en español: índice, fichas de obra, temas culturales y Taller de viñetas */
+/* Aspecto de cómic (tramado, bordes gruesos, pegatinas) sin perder legibilidad. Usa las variables del tema y no desborda a 375 px. */
+.cm30,.cm30p{--k:#151a33;--y:#ffd200;--r:#e4002b;min-width:0;overflow-wrap:anywhere}
+.cm30 *,.cm30p *{box-sizing:border-box}
+.cm30 h1,.cm30p h1{font-weight:900;letter-spacing:-.01em}
+.cm30>h1{display:inline-block;margin:0 0 10px;padding:4px 16px 6px;background:var(--y);color:var(--k);border:4px solid var(--k);border-radius:6px;box-shadow:6px 6px 0 var(--k);transform:rotate(-1.2deg);font-size:clamp(1.8rem,6vw,2.8rem)}
+.cm30cr{margin:12px 0;padding:10px 14px;border-left:5px solid var(--y);background:var(--panel);border-radius:0 10px 10px 0;color:var(--soft)}
+.cm30n{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);font-size:.8em;font-weight:800;text-align:center}
+
+/* tramado de cómic */
+.cm30s,.cm30fil,.cm30feat,.cm30c,.cm30hero{position:relative}
+.cm30fil::before,.cm30hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.4px,transparent 1.6px);background-size:10px 10px;opacity:.55;z-index:0}
+.cm30fil>*,.cm30hero>*{position:relative;z-index:1}
+
+/* tarjetas destacadas: taller y temas */
+.cm30feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0 22px}
+.cm30feat{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--c,var(--r));transition:transform .15s,box-shadow .15s}
+.cm30feat:hover,.cm30feat:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--c,var(--r))}
+.cm30feat b{font-size:1.05rem}
+.cm30feat small{color:var(--soft)}
+.cm30fi{font-size:1.9rem;line-height:1}
+.cm30ft{--c:var(--r);background:color-mix(in srgb,var(--y) 22%,var(--card))}
+
+/* filtros */
+.cm30fil{padding:14px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--card);margin-bottom:18px}
+.cm30frow{margin-bottom:10px}
+.cm30frow .mini{margin:0 0 6px}
+.cm30chips{flex-wrap:wrap}
+.cm30chips button[disabled]{opacity:.45;cursor:not-allowed}
+.cm30aut{flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 0}
+.cm30aut [aria-pressed="true"]{background:var(--ink);color:var(--card)}
+
+/* bloques y rejilla */
+.cm30bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;padding-bottom:6px;border-bottom:4px solid var(--ink)}
+.cm30grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.cm30mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.cm30c{display:flex;flex-direction:column;min-width:0;background:var(--card);color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:5px 5px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.cm30c:hover,.cm30c:focus-visible{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:8px 8px 0 var(--c)}
+.cm30c .cm30cov{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.cm30cb{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px}
+.cm30cb b{font-size:1.08rem;line-height:1.25}
+.cm30cb small{color:var(--soft)}
+.cm30tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.cm30tag{display:inline-block;padding:2px 9px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-size:.8rem;font-weight:700;white-space:nowrap}
+.cm30au{border-color:#c2185b;color:#c2185b;background:color-mix(in srgb,#c2185b 10%,var(--card))}
+.cm30pg{display:block;height:8px;border-radius:999px;background:var(--panel);border:1.5px solid var(--line);overflow:hidden;margin-top:4px}
+.cm30pg i{display:block;height:100%;background:var(--c)}
+.cm30note{margin-top:26px}
+
+/* ficha de obra */
+.cm30hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:16px;margin:8px 0 14px;background:var(--card);border:4px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--c)}
+.cm30hv .cm30cov{display:block;width:100%;height:auto;border-radius:10px}
+.cm30ht h1{margin:4px 0;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1}
+.cm30by{margin:0 0 8px;font-weight:700;color:var(--soft)}
+.cm30ht .row{flex-wrap:wrap;gap:8px}
+.cm30prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cm30prog .gi28pg{flex:1 1 120px;max-width:220px}
+.cm30sens{margin:12px 0;padding:12px 14px;border:3px dashed #a86f00;border-radius:12px;background:color-mix(in srgb,#ffd200 14%,var(--card))}
+.cm30two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cm30s{margin:14px 0;padding:16px 18px;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 70%,var(--ink))}
+.cm30s>h2{display:inline-block;margin:-30px 0 10px -4px;padding:2px 12px 4px;background:var(--y);color:var(--k);border:3px solid var(--ink);border-radius:6px;transform:rotate(-1deg);font-size:1.12rem}
+.cm30two .cm30s{margin:24px 0 0}
+.cm30s{margin-top:28px}
+.cm30sum{font-size:1.08rem;line-height:1.6}
+.cm30cur{background:color-mix(in srgb,var(--y) 12%,var(--card))}
+.cm30facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
+.cm30facts dt{font-weight:800}
+.cm30facts dd{margin:0}
+.cm30src{margin:12px 0 0;font-size:.95rem}
+.cm30lang{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cm30lang li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 14px;align-items:start;padding:10px 12px;border:2px solid var(--line);border-radius:12px 12px 12px 2px;background:var(--panel)}
+.cm30lw{display:flex;align-items:center;gap:6px;min-width:0}
+.cm30sp{min-height:36px;min-width:36px;padding:0 8px}
+.cm30acts{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.cm30acts li span{display:block}
+.cm30x .x30g{margin-top:8px}
+
+/* temas */
+.cm30fig{margin:0}
+.cm30diag{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:10px;background:#fff}
+.cm30stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:12px}
+.cm30stk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;min-height:44px;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:50% 46% 52% 44%/48% 54% 46% 52%;box-shadow:3px 3px 0 var(--k);transform:rotate(var(--rt,0deg));cursor:pointer;font:inherit}
+.cm30stk b{font-family:Impact,"Arial Black",Arial,sans-serif;font-size:1.25rem;color:var(--r);letter-spacing:.02em}
+.cm30stk small{font-size:.8rem}
+.cm30stk:hover,.cm30stk:focus-visible{transform:rotate(0) scale(1.05)}
+.cm30tw{overflow-x:auto;max-width:100%}
+.cm30tab{width:100%;border-collapse:collapse;font-size:.95rem}
+.cm30tab th,.cm30tab td{padding:8px 10px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+.cm30tab th{background:var(--panel)}
+
+/* Taller de viñetas */
+.cm30tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cm30tabs button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.cm30tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.cm30strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;padding:12px;background:var(--k);border-radius:12px}
+.cm30pn{position:relative;margin:0;min-width:0;background:#fff;border-radius:4px;overflow:hidden}
+.cm30psvg{display:block;width:100%;height:auto}
+.cm30in{position:absolute;margin:0;padding:2px 4px;resize:none;overflow:auto;background:transparent;border:0;border-radius:14px;color:#151a33;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive,sans-serif;font-size:clamp(.72rem,1.6vw,.95rem);line-height:1.2;text-align:center;caret-color:var(--r)}
+.cm30in::placeholder{color:#8a86a0;font-style:italic;opacity:1}
+.cm30in:focus{outline:3px solid #0083b0;outline-offset:1px;background:rgba(255,255,255,.9)}
+.cm30th{border-radius:50%}
+.cm30mod{margin:10px 0;padding:10px 14px;border:2px dashed var(--line);border-radius:12px;background:var(--panel)}
+.cm30mod summary{cursor:pointer;font-weight:800;min-height:32px}
+.cm30mod ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}
+.cm30btns{flex-wrap:wrap;gap:8px}
+
+/* impresión */
+.cm30paper .cm30pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.cm30paper .cm30psvg{border:none}
+.cm30paper h3{margin:12px 0 4px;font-size:1rem}
+.cm30lines span{display:block;height:1.9em;border-bottom:1px solid #888}
+.cm30pbal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.cm30pbal span{display:block;height:80px;border:2px solid #222;border-radius:24px}
+
+/* móvil: sin desbordes a 375 px */
+@media (max-width:720px){
+ .cm30hero{grid-template-columns:minmax(0,1fr);padding:12px;box-shadow:5px 5px 0 var(--c)}
+ .cm30>h1{box-shadow:4px 4px 0 var(--k)}
+ .cm30lang li{grid-template-columns:minmax(0,1fr)}
+ .cm30facts{grid-template-columns:minmax(0,1fr)}
+ .cm30facts dd{margin-bottom:6px}
+ .cm30s{padding:14px 12px}
+}
+@media (max-width:520px){
+ .cm30strip{grid-template-columns:minmax(0,1fr);padding:8px}
+ .cm30in{font-size:.9rem}
+ .cm30c,.cm30feat{box-shadow:4px 4px 0 var(--c,var(--r))}
+}
+@media (prefers-reduced-motion:reduce){
+ .cm30c,.cm30feat,.cm30stk{transition:none}
+ .cm30c:hover,.cm30feat:hover{transform:none}
+}
+@media print{
+ .cm30strip{background:none;padding:0}
+ .cm30in{display:none}
+}

@@ -1,0 +1,11 @@
+/* ELEnautas · Juegos: catálogo y juego libre */
+/* ---------- Juegos: catálogo y juego libre ---------- */
+const JSRC=()=>TMS.map(t=>['tm:'+t.id,t.lv+' · '+t.t]).concat(EFE.map(a=>['efe:'+a.id,'EFE · '+a.t]));
+const jItems=src=>{const [k,id]=src.split(':');if(k==='tm'){const t=TMM[id];return t?{items:tmItems(t),q:t.q,tit:t.t}:null}const a=EFE.find(x=>x.id===id);if(!a)return null;const sc=EFS[a.id]||[];return {items:efItems(a),q:[].concat(...sc.map(s=>s.q)),tit:a.t}};
+const renderJuegos=()=>{const o=$('#jgout');if(!o)return;const ty=S.jty||'rosco',src=S.jsrc||'tm:comida';
+ o.innerHTML='<div class="jgtypes">'+Object.keys(G17N).filter(k=>k!=='clasif').map(k=>'<button type="button" class="jgt" data-act="jgt" data-g="'+k+'" aria-pressed="'+(k===ty)+'"><span aria-hidden="true">'+G17N[k][0]+'</span><b>'+G17N[k][1]+'</b><small>'+G17N[k][2]+'</small></button>').join('')+'</div>'
+ +'<div class="row jgsel"><label for="jgsrc" class="h4">Vocabulario</label><select id="jgsrc">'+JSRC().map(s=>'<option value="'+s[0]+'"'+(s[0]===src?' selected':'')+'>'+esc(s[1])+'</option>').join('')+'</select><button type="button" class="btn" data-act="jgplay">▶ Jugar</button></div><div id="jgbox"></div>'
+ +'<h2 class="h3">Más juegos en ELEnautas</h2><div class="jgmore">'+[['#cuestionarios','🏁','Cuestionarios por niveles','Concursos con puntos, rachas y modo equipos'],['#flamenco','💃','¿Qué palo es?','Reconoce los palos del flamenco de oído'],['#ritmos','🎺','¿Qué ritmo es?','Ocho rondas de ritmos de América'],['#infantil','🧸','Juegos infantiles','Simón dice, bingo y pelota preguntona'],['#actividades','🧩','Actividades por destreza','Juegos de aula clasificados por destreza'],['#arte','🕵️','El detective del arte','Busca detalles en cuadros famosos']].map(x=>'<a class="card jgm" href="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></a>').join('')+'</div>';
+ jgPlay()};
+const jgPlay=()=>{const ty=S.jty||'rosco',src=($('#jgsrc')||{}).value||S.jsrc||'tm:comida',d=jItems(src),box=$('#jgbox');if(!d||!box)return;S.jsrc=src;save();box.innerHTML=g17Box('jg',{ty,items:d.items,q:d.q,tit:d.tit});g17Mount()};
+const v17jg=(a,b)=>{if(a==='jgt'){S.jty=b.dataset.g;save();$$('.jgt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));jgPlay();return true}if(a==='jgplay'){jgPlay();return true}return false};

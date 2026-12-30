@@ -1,0 +1,63 @@
+/* ELEnautas · v27 · Sala de trabajo: buscador de actividades para tareas, tablero de entregas, tablero de trabajos con fotos,
+   galería pública, archivos en las entregas y «Mandar esta página como tarea» */
+
+/* buscador de actividades de ELEnautas */
+.tv27pick{margin:.2rem 0 .6rem}
+.tv27res{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:4px;max-height:320px;overflow:auto}
+.tv27res:empty{display:none}
+.tv27op{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--bd,#d8d2c4);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;color:inherit}
+.tv27op:hover,.tv27op:focus-visible{border-color:var(--rojo,#c8102e);background:#fff6f6}
+.tv27op small{flex-basis:100%;color:#5c5670;font-size:.82rem}
+.tv27ok{padding:6px 2px}
+
+/* listas de tareas en el aula */
+.tv27list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tv27list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1.5px solid var(--bd,#e6dfd0);border-radius:12px;background:#fff}
+.tv27list li>span:nth-child(2){flex:1;min-width:180px;display:flex;flex-direction:column}
+.tv27list small{color:#5c5670}
+.tv27st{font-size:1.3rem}
+
+/* tablero de entregas */
+.tv27tab th small{display:block;font-weight:400;color:#5c5670}
+.tv27tab td{text-align:center;white-space:nowrap}
+.tv27tab thead th{font-size:.85rem;max-width:9rem}
+.tv27c-pendiente{background:#fff8e1}.tv27c-entregada{background:#e3f2fd}.tv27c-revisada{background:#e8f5e9}
+.tv27no{color:#9a94a8}
+.tv27tab tfoot td{font-weight:700}
+
+/* tablero de trabajos y galería */
+.tv27grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.tv27card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tv27card.pend{outline:3px dashed #f0a500;outline-offset:-3px}
+.tv27img{display:block;background:#f3efe6;aspect-ratio:4/3}
+.tv27img img{width:100%;height:100%;object-fit:cover;display:block}
+.tv27body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tv27body h2,.tv27body h3{margin:0}
+.tv27body p{margin:0}
+.tv27chips{display:flex;flex-wrap:wrap;gap:4px}
+.tv27chips:empty{display:none}
+.au19chip.ok{background:#e8f5e9;color:#1b5e20}
+.tv27ops{margin-top:auto;gap:6px}
+.tv27ops .btn{padding:6px 10px;font-size:.9rem}
+.tv27ops [aria-pressed="true"]{background:#fff1c1}
+.tv27foto input[type=file],.tv27add input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.tv27foto,.tv27add{position:relative;cursor:pointer}
+.tv27foto:focus-within,.tv27add:focus-within{outline:3px solid var(--azul,#1f6fd1);outline-offset:2px}
+
+/* archivos de las entregas */
+.tv27files{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:6px}
+.tv27files li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tv27files img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1.5px solid var(--bd,#e6dfd0);display:block}
+.tv27files li>span:not([aria-hidden]){display:flex;flex-direction:column;flex:1;min-width:140px}
+.tv27files li>span[aria-hidden]{font-size:1.6rem;width:72px;text-align:center}
+.tv27files small{color:#5c5670}
+.tv27hist{margin:.4rem 0;font-size:.92rem}
+.tv27hist ol{margin:.3rem 0;padding-left:1.3rem;display:grid;gap:6px}
+
+/* «Mandar esta página como tarea» */
+.tv27dlg{position:fixed;right:14px;bottom:14px;z-index:60;width:min(420px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;background:#fff;border:2px solid var(--bd,#d8d2c4);border-radius:16px;box-shadow:4px 4px 0 var(--amarillo,#ffc400),0 10px 30px rgba(0,0,0,.18);padding:16px}
+.tv27dlg h2{margin:0 0 4px}
+.tv27dlg .mini{word-break:break-all}
+#dktarea[hidden]{display:none}
+
+@media print{.tv27dlg,#dktarea{display:none!important}}

@@ -1,0 +1,20 @@
+/* ELEnautas · Historia del Arte: obras dibujadas y crucigramas de museos y clases online */
+/* ===== v21 · Integración: obras dibujadas en Historia del Arte, crucigramas en clases online y museos, acciones nuevas ===== */
+/* Solana murió en 1945: su obra es de dominio público en España desde 2026 */
+try{(ARX.reina||[]).forEach(w=>{if(w.t==='La tertulia del Café de Pombo')w.pd=1})}catch(e){}
+const AR21GAL={'Las meninas':'meninas','El 3 de mayo en Madrid':'mayo','El caballero de la mano en el pecho':'caballero'};
+const ar21Hs=(w,k,W,H)=>{const HP=(typeof ARHP!=='undefined'&&(ARHP[w.cp]||ARHP.escena))||[[20,20],[50,50],[80,80]],sc=W/300;return (w.lk||[]).map((l,i)=>{const p=HP[i%HP.length],x=(p[0]*W/100).toFixed(0),y=(p[1]*H/100).toFixed(0);return '<g class="arhs" data-act="arhs" data-k="'+k+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Detalle '+(i+1)+': '+esc(l[0])+'"><circle cx="'+x+'" cy="'+y+'" r="'+(13*sc).toFixed(1)+'" fill="#fff" stroke="#1d1a33" stroke-width="'+(3*sc).toFixed(1)+'"/><text x="'+x+'" y="'+(+y+5*sc).toFixed(0)+'" text-anchor="middle" font-size="'+(14*sc).toFixed(0)+'" font-weight="800" fill="#1d1a33">'+(i+1)+'</text></g>'}).join('')};
+const ar21Vis=(w,k)=>{
+ if(w.pd&&A21[w.t]){const s=a21s(w.t,A21[w.t]()+ar21Hs(w,k,300,220)).replace('role="img"','role="group"');
+  /* vp: fachada en la vía pública (art. 35.2 LPI), no necesariamente de dominio público */
+  if(w.vp)return s.replace('obra de dominio público','edificio situado en la vía pública')+'<p class="mini arnote">Dibujo de ELEnautas de la fachada de un edificio situado en la vía pública, que la ley permite reproducir: simplificado, no es una reproducción fiel. Toca «Ver la obra» para ver el original.</p>';
+  return s+'<p class="mini arnote">Versión dibujada por ELEnautas de una obra de dominio público: simplificada, no es una reproducción fiel. Toca «Ver la obra» para ver el original.</p>'}
+ const g=AR21GAL[w.t];if(w.pd&&g&&typeof GALM!=='undefined'&&GALM[g])return '<div class="ar21g">'+GALM[g].svg().replace('focusable="false" aria-hidden="true"','role="group" aria-label="Versión de ELEnautas de «'+esc(w.t)+'», obra de dominio público"').replace(/<\/svg>$/,ar21Hs(w,k,GALM[g].w,GALM[g].h)+'</svg>')+'</div><p class="mini arnote">Versión dibujada por ELEnautas de una obra de dominio público. Está también en la <a href="#galeria">Galería ELEnautas</a>, con zonas interactivas.</p>';
+ if(A21G[w.t])return a21g(w.t,A21G[w.t]())+'<p class="mini arnote">Ilustración genérica de ELEnautas: evoca la sala, la colección o la tradición, sin reproducir ninguna obra concreta.</p>';
+ return null};
+const ar21Cart=(w)=>'<div class="arcartela" role="img" aria-label="Cartela de la obra"><p class="arct">'+esc(w.t)+'</p><p>'+esc(w.a)+' · '+arSig2(w.y)+'</p><p>'+esc(w.tec||'')+'</p>'+(w.pal?'<p class="ar21pal" aria-hidden="true">'+w.pal.map(c=>'<i style="background:'+c+'"></i>').join('')+'</p>':'')+'<p class="mini">Obra protegida por derechos de autor: ELEnautas no la reproduce. Toca «Ver la obra» para verla en la web del museo o en un buscador. Los colores son una paleta aproximada para describirla en clase.</p></div>';
+/* crucigrama de cada museo: autores de las obras y vocabulario de la visita */
+const ar21Cw=(m,X)=>{const P=[];(X||[]).forEach(w=>{if(/^(Cultura|Culturas|Arquitectos|Talleres|Orfebres|Varios|Artistas|Artesanas|Pueblos|Museo|Santeros|Alumnos|Donación|Tiffany|Maestro)/.test(w.a))return;const sur=String(w.a).replace(/\s+y\s+.*/,'').split(/\s+/).pop();P.push([sur,'Autor o autora de «'+w.t+'» ('+arSig2(w.y)+')'])});
+ (typeof ARVOC!=='undefined'?ARVOC:[]).forEach(v=>{const w=String(v[1]).replace(/^(en|a|al|del?|con)\s+/i,'');P.push([w,v[0]])});return cwBlock('mus-'+m[0],P,{t:m[1]})};
+/* crucigrama de cada clase online gamificada */
+const on21Cw=a=>{let P=[];try{P=a[7].map(v=>{const p=on20Voc(v);return [p[1],p[2]]})}catch(e){P=[]}const h=cwBlock('on-'+a[0],P,{t:a[1]});return h?'<section class="card on20s"><h2 class="h3"><span aria-hidden="true">🧩</span> Crucigrama de la clase (reto extra)</h2><p class="mini">Para los equipos que terminan antes o como tarea para casa: +10 puntos en ELEnautas.</p>'+h+'</section>':''};
