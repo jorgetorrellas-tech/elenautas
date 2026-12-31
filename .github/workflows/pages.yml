@@ -25,6 +25,7 @@ jobs:
         run: |
           node scripts/construir.js
           node scripts/estatica.js
+          echo 'google-site-verification: google3a47d887144e1e34.html' > public/google3a47d887144e1e34.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
