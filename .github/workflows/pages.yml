@@ -24,28 +24,14 @@ jobs:
       - name: Construir la version sin servidor
         run: |
           node scripts/construir.js
-          sed -i -E -e '/node-extras\.js/d' -e 's|<script>window\.ELEPATHS=1</script>||' -e 's#(href|src)="/(app|fonts|img)/#\1="\2/#g' public/index.html
-          sed -i -E "s#([\"'])/img/#\1img/#g" public/app/*.js
-          rm -rf public/js
-          cat > /tmp/portada.html <<'FIN'
-          <link rel="canonical" href="https://elenautas.com/">
-          <meta property="og:type" content="website">
-          <meta property="og:site_name" content="ELEnautas">
-          <meta property="og:locale" content="es_ES">
-          <meta property="og:title" content="ELEnautas: aprende y enseña español de A1 a C2">
-          <meta property="og:description" content="Clases, juegos, pódcasts, dictados y fichas de español para extranjeros. Gratis y sin registro.">
-          <meta property="og:url" content="https://elenautas.com/">
-          <meta property="og:image" content="https://elenautas.com/img/og-elenautas.png">
-          <meta property="og:image:type" content="image/png">
-          <meta property="og:image:width" content="1200">
-          <meta property="og:image:height" content="630">
-          <meta property="og:image:alt" content="ELEnautas, español de otro planeta">
-          <meta name="twitter:card" content="summary_large_image">
-          FIN
-          sed -i '/<meta name="description"/r /tmp/portada.html' public/index.html
-          grep -q 'property="og:image"' public/index.html
+          node scripts/estatica.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
       - id: despliegue
         uses: actions/deploy-pages@v5
+      - name: Avisar a Bing y otros buscadores
+        continue-on-error: true
+        run: |
+          sleep 30
+          curl -sS -w '\nrespuesta %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @indexnow.json
