@@ -97,6 +97,7 @@ let js = fs.readFileSync(path.join(PUB, 'app', jsViejo[1]), 'utf8');
 const META = "const lpApplyMeta=()=>{";
 if (!js.includes(META)) throw new Error('No encuentro lpApplyMeta');
 js = js.replace(META, () => META + 'const pre=window.ELEPRE;if(pre&&pre.p===location.pathname&&!location.hash){document.title=pre.t;return}');
+[js, html] = require('./empleo').app(js, html, DATOS.pages);
 const jsNuevo = 'elenautas.' + huella(js) + '.js';
 fs.rmSync(path.join(PUB, 'app', jsViejo[1]));
 guardar('app/' + jsNuevo, js);
@@ -169,6 +170,7 @@ const TEXTOS = [
 ];
 for (const [u, l, k, t, d, h1, p1, s1, s2, h3, p3] of TEXTOS) entrada(u, l, t, d, '<h1>' + h1 + '</h1><p>' + p1 + '</p><h2>' + s2 + '</h2><ul class="n">' + NIV.map((n) => '<li><a href="/niveles/' + n + '">' + n + '</a></li>').join('') + '</ul><h2>' + s1 + '</h2><ul>' + TIPOS.map((x) => '<li><a href="' + x[0] + '">' + x[2 + k] + '</a> (' + N(x[1]) + ')</li>').join('') + SUELTAS.map((x) => '<li><a href="' + x[0] + '">' + x[1 + k] + '</a></li>').join('') + '</ul>' + (k ? '' : LISTAS.map((x) => '<h3>' + x[2] + '</h3><ul class="n">' + NIV.map((n) => '<li><a href="/' + x[1] + '-' + n.toLowerCase() + '">' + n + '</a></li>').join('') + '</ul>').join('')) + '<h2>' + h3 + '</h2><p>' + p3 + '</p>');
 
+require('./empleo')({ entrada, esc });
 /* ---------- buscadores y asistentes ---------- */
 const dia = DATOS.gen.slice(0, 10);
 guardar('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => '<url><loc>' + esc(BASE + u) + '</loc><lastmod>' + dia + '</lastmod></url>').join('\n') + '\n</urlset>\n');
