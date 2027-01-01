@@ -1,0 +1,50 @@
+name: Redes sociales
+on:
+  push:
+    branches: [main]
+    paths: ['redes/semana-*.json', 'redes/crear.py', '.github/workflows/redes.yml']
+  schedule:
+    - cron: '40 8,12,17,19 * * *'
+    - cron: '20 10,14,18,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: redes
+jobs:
+  crear:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Crear imágenes y vídeos
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-color-emoji
+          pip install --break-system-packages -q playwright numpy
+          playwright install --with-deps chromium
+          for f in redes/semana-*.json; do python3 redes/crear.py "$f" "medios/$(basename "$f" .json)"; done
+      - name: Guardarlos en la rama medios y actualizar la web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd medios && git init -qb medios && git add . 
+          git -c user.name=elenautas -c user.email=actions@users.noreply.github.com commit -qm "Imágenes y vídeos"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" medios
+          cd .. && gh workflow run pages.yml --ref main
+  publicar:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publicar en Instagram lo que toca
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: python3 redes/publicar.py
+      - name: Apuntar lo publicado
+        if: always()
+        run: |
+          git add redes/publicado.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=elenautas -c user.email=actions@users.noreply.github.com commit -qm "Redes: publicado"
+          git pull -q --rebase && git push -q
