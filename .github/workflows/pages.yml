@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
 permissions:
   contents: read
   pages: write
@@ -32,6 +34,7 @@ jobs:
       - id: despliegue
         uses: actions/deploy-pages@v5
       - name: Avisar a Bing y otros buscadores
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: |
           sleep 30
