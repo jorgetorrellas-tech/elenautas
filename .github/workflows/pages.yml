@@ -28,6 +28,7 @@ jobs:
           node scripts/construir.js
           node scripts/estatica.js
           echo 'google-site-verification: google3a47d887144e1e34.html' > public/google3a47d887144e1e34.html
+          mkdir -p public/redes && git fetch -q --depth=1 origin medios && git archive FETCH_HEAD | tar -x -C public/redes || echo 'Sin medios todavía'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
