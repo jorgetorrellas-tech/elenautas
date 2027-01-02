@@ -51,6 +51,8 @@ for (const p of DATOS.pages) {
   if (vistos.has(p.t)) p.t += ' (' + (vistos.get(p.t) + 1) + ')';
   vistos.set(p.t, (vistos.get(p.t) || 0) + 1);
 }
+require('./titulos').aplicar(DATOS.pages);
+require('./guias').enlaces(DATOS.pages);
 const TODAS = new Map(DATOS.pages.map((p) => [p.p, p]));
 const N = (s) => DATOS.pages.filter((p) => seg(p) === s && p.p !== '/' + s).length;
 const inicio = TODAS.get('/');
@@ -108,7 +110,7 @@ const LISTAS = [
   ['gramatica', 'gramatica-ele', 'Gramática ELE', 'explicaciones de gramática', 'Cada una explica por qué la forma funciona así, reúne sus usos, da ejemplos, señala el error más frecuente y termina con una prueba.']
 ];
 const enlaceExt = (u, t) => '<a href="' + BASE + u + '">' + t + '</a>';
-const porNivel = '<div><h2>Material ELE por nivel</h2><ul><li>' + LISTAS.map(([, u, t]) => t + ': ' + NIV.map((n) => enlaceExt('/' + u + '-' + n.toLowerCase(), n)).join(' · ')).join('</li><li>') + '</li><li>' + enlaceExt('/material-ele-gratis', 'Material ELE gratis') + ' · ' + enlaceExt('/en', 'English') + ' · ' + enlaceExt('/pt', 'Português') + ' · ' + enlaceExt('/fr', 'Français') + '</li></ul></div>';
+const porNivel = '<div><h2>Material ELE por nivel</h2><ul><li>' + LISTAS.map(([, u, t]) => t + ': ' + NIV.map((n) => enlaceExt('/' + u + '-' + n.toLowerCase(), n)).join(' · ')).join('</li><li>') + '</li><li>' + enlaceExt('/ejercicios-de-espanol-con-soluciones', 'Ejercicios con soluciones') + ' · ' + enlaceExt('/trabajo-profesor-ele', 'Trabajo de ELE') + ' · ' + enlaceExt('/material-ele-gratis', 'Material ELE gratis') + ' · ' + enlaceExt('/en', 'English') + ' · ' + enlaceExt('/pt', 'Português') + ' · ' + enlaceExt('/fr', 'Français') + '</li></ul></div>';
 const pie = '<div class="wrap fcopy">';
 if (html.split(pie).length !== 2) throw new Error('No encuentro el pie');
 html = html.replace(pie, () => '<div class="wrap">' + porNivel + '</div>\n ' + pie);
@@ -171,8 +173,9 @@ const TEXTOS = [
 for (const [u, l, k, t, d, h1, p1, s1, s2, h3, p3] of TEXTOS) entrada(u, l, t, d, '<h1>' + h1 + '</h1><p>' + p1 + '</p><h2>' + s2 + '</h2><ul class="n">' + NIV.map((n) => '<li><a href="/niveles/' + n + '">' + n + '</a></li>').join('') + '</ul><h2>' + s1 + '</h2><ul>' + TIPOS.map((x) => '<li><a href="' + x[0] + '">' + x[2 + k] + '</a> (' + N(x[1]) + ')</li>').join('') + SUELTAS.map((x) => '<li><a href="' + x[0] + '">' + x[1 + k] + '</a></li>').join('') + '</ul>' + (k ? '' : LISTAS.map((x) => '<h3>' + x[2] + '</h3><ul class="n">' + NIV.map((n) => '<li><a href="/' + x[1] + '-' + n.toLowerCase() + '">' + n + '</a></li>').join('') + '</ul>').join('')) + '<h2>' + h3 + '</h2><p>' + p3 + '</p>');
 
 require('./empleo')({ entrada, esc });
+require('./guias').crear({ entrada, esc, PUB, BASE });
 /* ---------- buscadores y asistentes ---------- */
-const dia = DATOS.gen.slice(0, 10);
+const dia = require('./titulos').FECHA;
 guardar('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => '<url><loc>' + esc(BASE + u) + '</loc><lastmod>' + dia + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 guardar('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + '/sitemap.xml\n');
 guardar(CLAVE + '.txt', CLAVE);
